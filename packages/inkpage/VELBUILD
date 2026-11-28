@@ -7,8 +7,8 @@ category="apps"
 pkgdesc="Light and fast EPUB reader, with highlights and KOReader position sync"
 url="https://github.com/$upstream_author/inkpage"
 arch="aarch64"
-license="MIT AND OFL-1.1"
-depends="appload"
+license="MIT"
+depends="launcher"
 readmeurl="https://raw.githubusercontent.com/$upstream_author/inkpage/v$pkgver/README.md"
 
 source="$pkgname-$pkgver.tar.gz::https://github.com/$upstream_author/inkpage/archive/refs/tags/v$pkgver.tar.gz"
@@ -17,31 +17,25 @@ image="ghcr.io/toltec-dev/rust:v4.0"
 
 build() {
 	set -e
-	# A static musl binary, linked with rust-lld (see .cargo/config.toml upstream):
-	# the one the upstream releases ship and that is tested on the devices.
-	rustup target add aarch64-unknown-linux-musl
+	. /opt/x-tools/switch-aarch64.sh
 	cd "$builddir"
-	cargo build --release --locked --target aarch64-unknown-linux-musl
+	cargo build --release --locked
+	mv target/"$CARGO_BUILD_TARGET"/release/inkpage .
 }
 
 package() {
 	_dest="$pkgdir"/home/root/xovi/exthome/appload/inkpage
-	install -Dm755 "$builddir"/target/aarch64-unknown-linux-musl/release/inkpage \
-		"$_dest"/inkpage
+	install -Dm755 "$builddir"/inkpage "$_dest"/inkpage
 	install -Dm644 "$builddir"/external.manifest.json \
 		"$_dest"/external.manifest.json
 	install -Dm644 "$builddir"/icon.png "$_dest"/icon.png
 	install -d "$_dest"/fonts
 	cp -r "$builddir"/fonts/families/. "$_dest"/fonts/
-	# The licence of Liberation Serif, the font built into the program (the other
-	# fonts have theirs in their folders).
 	install -Dm644 "$builddir"/fonts/OFL.txt \
 		"$pkgdir"/home/root/.vellum/licenses/$pkgname/OFL-LiberationSerif.txt
 }
 
 postdeinstall() {
-	# The books stay. On purge, the state, the highlights, the sync settings and
-	# the covers cache go; the exported Highlights/*.md stay with the books.
 	if [ "$VELLUM_PURGE" = "1" ]; then
 		rm -rf /home/root/inkpage/.inkpage.* /home/root/inkpage/.covers
 	fi
