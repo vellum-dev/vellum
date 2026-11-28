@@ -33,6 +33,10 @@ package() {
 	install -Dm644 "$builddir"/icon.png "$_dest"/icon.png
 	install -d "$_dest"/fonts
 	cp -r "$builddir"/fonts/families/. "$_dest"/fonts/
+	# The licence of Liberation Serif, the font built into the program (the other
+	# fonts have theirs in their folders).
+	install -Dm644 "$builddir"/fonts/OFL.txt \
+		"$pkgdir"/home/root/.vellum/licenses/$pkgname/OFL-LiberationSerif.txt
 }
 
 postdeinstall() {
