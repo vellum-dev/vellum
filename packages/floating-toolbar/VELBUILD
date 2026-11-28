@@ -1,7 +1,7 @@
 maintainer="Fouz Reda <fouz290903@gmail.com>"
 pkgname=floating-toolbar
 pkgver=2.3.0
-pkgrel=1
+ pkgrel=0
 upstream_author="FouzR"
 category="ui"
 pkgdesc="Floating toolbar for quick access to your favourite tools, presets, and layers."
