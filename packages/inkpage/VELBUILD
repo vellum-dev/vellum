@@ -7,7 +7,7 @@ category="apps"
 pkgdesc="Light and fast EPUB reader, with highlights and KOReader position sync"
 url="https://github.com/$upstream_author/inkpage"
 arch="aarch64"
-license="MIT"
+license="MIT AND OFL-1.1"
 depends="appload"
 readmeurl="https://raw.githubusercontent.com/$upstream_author/inkpage/v$pkgver/README.md"
 
