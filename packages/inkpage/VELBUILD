@@ -1,12 +1,12 @@
 maintainer="lenoir-byte <166640966+lenoir-byte@users.noreply.github.com>"
 pkgname=inkpage
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=0
 upstream_author="lenoir-byte"
 category="apps"
 pkgdesc="Light and fast EPUB reader, with highlights and KOReader position sync"
 url="https://github.com/$upstream_author/inkpage"
-arch="aarch64"
+arch="aarch64 armv7"
 license="MIT"
 depends="launcher"
 readmeurl="https://raw.githubusercontent.com/$upstream_author/inkpage/v$pkgver/README.md"
@@ -17,7 +17,14 @@ image="ghcr.io/toltec-dev/rust:v4.0"
 
 build() {
 	set -e
-	. /opt/x-tools/switch-aarch64.sh
+	case "$CARCH" in
+	aarch64) . /opt/x-tools/switch-aarch64.sh ;;
+	armv7) . /opt/x-tools/switch-arm.sh ;;
+	*)
+		echo "Invalid CARCH: $CARCH"
+		exit 1
+		;;
+	esac
 	cd "$builddir"
 	cargo build --release --locked
 	mv target/"$CARGO_BUILD_TARGET"/release/inkpage .
@@ -42,5 +49,5 @@ postdeinstall() {
 }
 
 sha512sums='
-3cd124946289d38e2c9cf8ec487f723b0915e5449a322bfa0f6918eb938b8d74e4853d676c05f4d1f7a8dbffe96f4f5ab26ab08d145a9423477b53026f9ff40e  inkpage-0.1.0.tar.gz
+5fed6ccbb9038dd15c62c636d53dad76ed9f8d618a6e16db7f2b63a78b486b5e6aa7483bdd06ba9e53bf35b43182c0b51e11d0a0a48f621e0e3bb942e9d318bd  inkpage-0.1.1.tar.gz
 '
