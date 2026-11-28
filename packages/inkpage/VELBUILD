@@ -1,0 +1,48 @@
+maintainer="lenoir-byte <166640966+lenoir-byte@users.noreply.github.com>"
+pkgname=inkpage
+pkgver=0.1.0
+pkgrel=0
+upstream_author="lenoir-byte"
+category="apps"
+pkgdesc="Light and fast EPUB reader, with highlights and KOReader position sync"
+url="https://github.com/$upstream_author/inkpage"
+arch="aarch64"
+license="MIT"
+depends="appload"
+readmeurl="https://raw.githubusercontent.com/$upstream_author/inkpage/v$pkgver/README.md"
+
+source="$pkgname-$pkgver.tar.gz::https://github.com/$upstream_author/inkpage/archive/refs/tags/v$pkgver.tar.gz"
+
+image="ghcr.io/toltec-dev/rust:v4.0"
+
+build() {
+	set -e
+	# A static musl binary, linked with rust-lld (see .cargo/config.toml upstream):
+	# the one the upstream releases ship and that is tested on the devices.
+	rustup target add aarch64-unknown-linux-musl
+	cd "$builddir"
+	cargo build --release --locked --target aarch64-unknown-linux-musl
+}
+
+package() {
+	_dest="$pkgdir"/home/root/xovi/exthome/appload/inkpage
+	install -Dm755 "$builddir"/target/aarch64-unknown-linux-musl/release/inkpage \
+		"$_dest"/inkpage
+	install -Dm644 "$builddir"/external.manifest.json \
+		"$_dest"/external.manifest.json
+	install -Dm644 "$builddir"/icon.png "$_dest"/icon.png
+	install -d "$_dest"/fonts
+	cp -r "$builddir"/fonts/families/. "$_dest"/fonts/
+}
+
+postdeinstall() {
+	# The books stay. On purge, the state, the highlights, the sync settings and
+	# the covers cache go; the exported Highlights/*.md stay with the books.
+	if [ "$VELLUM_PURGE" = "1" ]; then
+		rm -rf /home/root/inkpage/.inkpage.* /home/root/inkpage/.covers
+	fi
+}
+
+sha512sums='
+3cd124946289d38e2c9cf8ec487f723b0915e5449a322bfa0f6918eb938b8d74e4853d676c05f4d1f7a8dbffe96f4f5ab26ab08d145a9423477b53026f9ff40e  inkpage-0.1.0.tar.gz
+'
