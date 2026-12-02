@@ -1,0 +1,48 @@
+maintainer="Björn Wiberg <b@bjrn.nu>"
+pkgname=vemanager
+pkgver=1.1.0
+pkgrel=0
+upstream_author="bjornwiberg"
+category="utilities"
+pkgdesc="Browse, install, remove and upgrade mods on the tablet itself, without a computer"
+url="https://github.com/$upstream_author/veManager"
+arch="aarch64 armv7"
+license="GPL-3.0"
+# AppLoad pulls in qt-resource-rebuilder and xovi, and carries the OS compatibility (remarkable-os) itself.
+depends="appload"
+readmeurl="https://raw.githubusercontent.com/$upstream_author/veManager/appload-v$pkgver/remarkable/README.md"
+
+source="
+vemanager-$pkgver-aarch64.tar.gz::https://github.com/$upstream_author/veManager/releases/download/appload-v$pkgver/vemanager-aarch64.tar.gz
+vemanager-$pkgver-armv7.tar.gz::https://github.com/$upstream_author/veManager/releases/download/appload-v$pkgver/vemanager-armv7.tar.gz
+LICENSE::https://raw.githubusercontent.com/$upstream_author/veManager/appload-v$pkgver/LICENSE
+"
+
+# One tarball per architecture (scripts/remarkable/package.sh out arm64|arm): Paper Pro and Paper Pro Move are aarch64, rM1 and rM2 armv7.
+unpack() {
+	case "$CARCH" in
+	aarch64) tar -xzf "$srcdir"/vemanager-$pkgver-aarch64.tar.gz -C "$srcdir" ;;
+	armv7) tar -xzf "$srcdir"/vemanager-$pkgver-armv7.tar.gz -C "$srcdir" ;;
+	esac
+}
+
+package() {
+	mkdir -p "$pkgdir"/home/root/xovi/exthome/appload
+	cp -R "$srcdir"/vemanager "$pkgdir"/home/root/xovi/exthome/appload/vemanager
+	chmod 755 "$pkgdir"/home/root/xovi/exthome/appload/vemanager/backend/entry
+}
+
+# The backend daemon is not stopped on upgrade or removal: veManager may be the one upgrading or removing itself, and stopping it would
+# lose the result. A daemon left running exits on its own after 15 minutes with no frontend.
+postdeinstall() {
+	if [ "$VELLUM_PURGE" = "1" ]; then
+		rm -f /home/root/.config/veManager/appload-last-operation.json /home/root/.config/veManager/appload-last-plan.json
+		rm -rf /home/root/xovi/exthome/appload/vemanager
+	fi
+}
+
+sha512sums="
+3ec2de92d18ac263836802093725b317a4bb0077a286287966123198dc2f7deb9c21c316b6d480598fd075bd0d2aec959a562500f30c303f12700b46a54b1e58  vemanager-1.1.0-aarch64.tar.gz
+aee0132ffff1d8ffe41af89ca92bdd39a2515a1da36cd38c8257bd9be9b05c0a0443cba80c846447fb7a17fdc9297cfe89eb1095993ee79a762fff65a319bb74  vemanager-1.1.0-armv7.tar.gz
+d361e5e8201481c6346ee6a886592c51265112be550d5224f1a7a6e116255c2f1ab8788df579d9b8372ed7bfd19bac4b6e70e00b472642966ab5b319b99a2686  LICENSE
+"
