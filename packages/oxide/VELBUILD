@@ -13,10 +13,11 @@ lockscreen_hook
 launcherctl
 launcherctl-oxide:launcherctl_oxide
 libghostty-vt:libghostty_vt
+libghostty-vt-dev:libghostty_vt_dev
 '
 pkgname=oxide
-pkgver="3.3"
-pkgrel=1
+pkgver="3.4"
+pkgrel=0
 upstream_author="Eeems-Org"
 maintainer="Eeems <eeems@eeems.email>"
 url=https://oxide.eeems.codes
@@ -82,8 +83,6 @@ package() {
     # Launcher
     install -o root -g root -Dm755 -t "$pkgdir"/home/root/.vellum/bin \
         home/root/.vellum/bin/oxide
-    install -o root -g root -Dm644 -t "$pkgdir"/home/root/.config/ \
-        home/root/.config/oxide.conf
     install -o root -g root -Dm644 -t "$pkgdir"/home/root/.local/share/applications \
         home/root/.local/share/applications/codes.eeems.oxide.oxide
     install -o root -g root -Dm644 -t "$pkgdir"/home/root/.local/share/icons/oxide/702x702/splash \
@@ -98,6 +97,23 @@ package() {
         home/root/.vellum/bin/corrupt
     install -o root -g root -Dm644 -t "$pkgdir"/home/root/.local/share/applications \
         home/root/.local/share/applications/codes.eeems.corrupt.oxide
+    # Top bar
+    install -o root -g root -Dm755 -t "$pkgdir"/home/root/.vellum/bin \
+        home/root/.vellum/bin/stain
+    install -o root -g root -Dm644 -t "$pkgdir"/home/root/.local/share/applications \
+        home/root/.local/share/applications/codes.eeems.stain.oxide
+    # Settings
+    install -o root -g root -Dm755 -t "$pkgdir"/home/root/.vellum/share/oxide/libexec \
+        home/root/.vellum/share/oxide/libexec/codes.eeems.settings
+    install -o root -g root -Dm644 -t "$pkgdir"/home/root/.local/share/applications \
+        home/root/.local/share/applications/codes.eeems.settings.oxide
+    install -o root -g root -Dm644 -t "$pkgdir"/home/root/.local/share/icons/oxide/48x48/apps \
+        home/root/.local/share/icons/oxide/48x48/apps/settings.png
+    # "Open with" application
+    install -o root -g root -Dm755 -t "$pkgdir"/home/root/.vellum/share/oxide/libexec \
+        home/root/.vellum/share/oxide/libexec/codes.eeems.openwith
+    install -o root -g root -Dm644 -t "$pkgdir"/home/root/.local/share/applications \
+        home/root/.local/share/applications/codes.eeems.openwith.oxide
     # Keyd configuration
     install -o root -g root -Dm644 -t "$pkgdir"/home/root/.config/keyd \
         home/root/.config/keyd/oxide.conf
@@ -163,10 +179,11 @@ oxide_display() {
     depends="
     liboxide=$pkgver-r$pkgrel
     remarkable-os>=3.28.0.172
-    remarkable-os<3.29
+    remarkable-os<3.29.1
     "
 
     package() {
+        set -e
         cd "$builddir"/release
         # Display server
         install -o root -g root -Dm644 -t "$subpkgdir"/home/root/.vellum/share/oxide/dbus-1/system.d \
@@ -246,6 +263,7 @@ oxide_display_dev() {
     "
 
     package() {
+        set -e
         cd "$builddir"/release
         install -o root -g root -Dm755 -t "$subpkgdir"/home/root/.vellum/lib/pkgconfig \
             home/root/.vellum/lib/pkgconfig/blight.pc
@@ -269,9 +287,11 @@ oxide_extra() {
     oxide=$pkgver-r$pkgrel
     oxide-utils=$pkgver-r$pkgrel
     liboxide=$pkgver-r$pkgrel
+    libghostty-vt
     "
 
     package() {
+        set -e
         cd "$builddir"/release
         # Screenshot viewer
         install -o root -g root -Dm755 -t "$subpkgdir"/home/root/.vellum/bin \
@@ -292,6 +312,27 @@ oxide_extra() {
             home/root/.vellum/bin/wither
         install -o root -g root -Dm644 -t "$subpkgdir"/home/root/.local/share/applications \
             home/root/.local/share/applications/codes.eeems.wither.oxide
+        install -o root -g root -Dm644 -t "$subpkgdir"/home/root/.local/share/icons/oxide/48x48/apps \
+            home/root/.local/share/icons/oxide/48x48/apps/wither.png
+        # File manager
+        install -o root -g root -Dm755 -t "$subpkgdir"/home/root/.vellum/bin \
+            home/root/.vellum/bin/defile
+        install -o root -g root -Dm644 -t "$subpkgdir"/home/root/.local/share/applications \
+            home/root/.local/share/applications/codes.eeems.defile.oxide
+        install -o root -g root -Dm644 -t "$subpkgdir"/home/root/.local/share/icons/oxide/48x48/apps \
+            home/root/.local/share/icons/oxide/48x48/apps/defile.png
+        # Text viewer
+        install -o root -g root -Dm755 -t "$subpkgdir"/home/root/.vellum/share/oxide/libexec \
+            home/root/.vellum/share/oxide/libexec/codes.eeems.text
+        install -o root -g root -Dm644 -t "$subpkgdir"/home/root/.local/share/applications \
+            home/root/.local/share/applications/codes.eeems.text.oxide
+        install -o root -g root -Dm644 -t "$subpkgdir"/home/root/.local/share/icons/oxide/48x48/apps \
+            home/root/.local/share/icons/oxide/48x48/apps/file.png
+        # Image viewer
+        install -o root -g root -Dm755 -t "$subpkgdir"/home/root/.vellum/share/oxide/libexec \
+            home/root/.vellum/share/oxide/libexec/codes.eeems.image
+        install -o root -g root -Dm644 -t "$subpkgdir"/home/root/.local/share/applications \
+            home/root/.local/share/applications/codes.eeems.image.oxide
     }
 }
 
@@ -305,6 +346,7 @@ oxide_utils() {
     "
 
     package() {
+        set -e
         cd "$builddir"/release
         install -o root -g root -Dm755 -t "$subpkgdir"/home/root/.vellum/bin \
             home/root/.vellum/bin/desktop-file-validate
@@ -332,6 +374,8 @@ oxide_utils() {
             home/root/.vellum/bin/xdg-settings
         install -o root -g root -Dm755 -t "$subpkgdir"/home/root/.vellum/bin \
             home/root/.vellum/bin/xdg-icon-resource
+        install -o root -g root -Dm755 -t "$subpkgdir"/home/root/.vellum/bin \
+            home/root/.vellum/bin/xdg-mime
     }
     triggers='
     /home/root/.local/share/applications
@@ -350,6 +394,7 @@ inject_evdev() {
     "
 
     package() {
+        set -e
         cd "$builddir"/release
         install -o root -g root -Dm755 -t "$subpkgdir"/home/root/.vellum/bin \
             home/root/.vellum/bin/inject_evdev
@@ -362,6 +407,7 @@ fbinfo() {
     depends=""
 
     package() {
+        set -e
         cd "$builddir"/release
         install -o root -g root -Dm755 -t "$subpkgdir"/home/root/.vellum/bin \
             home/root/.vellum/bin/fbinfo
@@ -374,6 +420,7 @@ liboxide() {
     depends=""
 
     package() {
+        set -e
         cd "$builddir"/release
         mkdir -p "$subpkgdir"/home/root/.vellum/lib
         cp -a home/root/.vellum/lib/liboxide.so* \
@@ -398,6 +445,7 @@ liboxide_dev() {
     "
 
     package() {
+        set -e
         cd "$builddir"/release
         install -o root -g root -Dm755 -t "$subpkgdir"/home/root/.vellum/lib/pkgconfig \
             home/root/.vellum/lib/pkgconfig/oxide.pc
@@ -419,6 +467,7 @@ oxide_tests() {
     "
 
     package() {
+        set -e
         cd "$builddir"/release
         install -o root -g root -Dm755 -t "$subpkgdir"/home/root/.local/share/tests \
             home/root/.local/share/tests/libblight
@@ -441,6 +490,7 @@ oxide_xovi() {
     xovi
     "
     package() {
+        set -e
         cd "$builddir"/release
         install -o root -g root -Dm644 -t "$subpkgdir"/home/root/.local/share/applications \
             home/root/.local/share/applications/xovi.oxide
@@ -451,10 +501,11 @@ lockscreen_hook() {
     pkgdesc="Run scripts after unlock"
     category="framework"
     depends='
-    remarkable-os>=3.28
-    remarkable-os<3.29
+    remarkable-os>=3.27.1.0
+    remarkable-os<3.29.1
     '
     package() {
+        set -e
         cd "$builddir"/release
         mkdir -p "$subpkgdir"/home/root/.vellum/usr/lib
         cp -a usr/lib/liblockscreen_hook.so* \
@@ -517,6 +568,7 @@ launcherctl() {
     !tripletap
     "
     package() {
+        set -e
         cd "$builddir"/release
         install -o root -g root -Dm755 -t "$subpkgdir"/home/root/.vellum/bin \
             home/root/.vellum/bin/launcherctl
@@ -578,6 +630,7 @@ launcherctl_oxide() {
     launcherctl
     "
     package() {
+        set -e
         cd "$builddir"/release
         install -o root -g root -Dm755 -t "$subpkgdir"/home/root/.vellum/share/launcherctl \
             home/root/.vellum/share/launcherctl/oxide
@@ -598,6 +651,7 @@ libghostty_vt() {
     depends="
     "
     package() {
+        set -e
         cd "$builddir"/release
         mkdir -p "$subpkgdir"/home/root/.vellum/lib
         cp -a home/root/.vellum/lib/libghostty-vt.so* \
@@ -615,12 +669,13 @@ libghostty_vt_dev() {
     libghostty-vt
     "
     package() {
+        set -e
         cd "$builddir"/release
+        mkdir -p "$subpkgdir"/home/root/.vellum/include
         cp -ar home/root/.vellum/include/ghostty \
             "$subpkgdir"/home/root/.vellum/include/
         install -o root -g root -Dm644 -t "$subpkgdir"/home/root/.vellum/lib/pkgconfig \
-            home/root/.vellum/lib/pkgconfig/libghostty-vt.pc \
-            home/root/.vellum/lib/pkgconfig/libghostty-vt-static.pc
+            home/root/.vellum/lib/pkgconfig/libghostty-vt.pc
         mkdir -p "$subpkgdir"/home/root/.vellum/lib/cmake/ghostty-vt
         install -o root -g root -Dm644 -t "$subpkgdir"/home/root/.vellum/lib/cmake/ghostty-vt \
             home/root/.vellum/lib/cmake/ghostty-vt/ghostty-vt-config.cmake \
@@ -629,5 +684,5 @@ libghostty_vt_dev() {
             "$subpkgdir/home/root/.vellum/licenses/libghostty-vt-dev/LICENSE"
     }
 }
-sha512sums='cfdf0de1fb25fe1106852dd717bb182ec4f0f2a6c11e2ae16e23bf0fbf9062eee9c8ad86b1f13b952a876614bbc16bd0cd5c5e73889f4ccedd6c8d3bc81fa4f5
-oxide-3.3.tar.gz'
+sha512sums='835804f6fe0b696c14f4675e83d3ad608e78959043c7cd329700de098db53fa127421b761e5495a49a366885cece9c730b3ac75fc63feb903a0d9aaaf2a8311f
+oxide-3.4.tar.gz'

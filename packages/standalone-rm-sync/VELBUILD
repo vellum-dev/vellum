@@ -1,14 +1,17 @@
 maintainer="Nathaniel van Diepen <eeems@eeems.email>"
 pkgname=standalone-rm-sync
 pkgver=0.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Make the rm-sync service run standalone"
 upstream_author="vellum-dev"
 category="fixes"
 url="https://vellum.delivery/"
 arch="aarch64 armv7"
 license="MIT"
-depends="remarkable-os>=3.28 remarkable-os<3.29"
+depends="
+remarkable-os>=3.28
+remarkable-os<3.29.1
+"
 source="
 rm-sync.service
 LICENSE
