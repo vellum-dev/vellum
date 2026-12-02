@@ -16,12 +16,11 @@ veManager-$pkgver.tar.gz::https://github.com/$upstream_author/veManager/archive/
 "
 builddir="$srcdir/veManager-appload-v$pkgver"
 
-image="ghcr.io/toltec-dev/golang:v4.0"
+image() {
+	echo "eeems/vellum-toolchain:6.0.112-$CARCH"
+}
 
 build() {
-	apt-get update
-	apt-get install -y --no-install-recommends qt6-base-dev
-
 	case "$CARCH" in
 	aarch64) _goarch="arm64" ;;
 	armv7) _goarch="arm" ;;
