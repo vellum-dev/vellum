@@ -1,0 +1,54 @@
+maintainer="Björn Wiberg <b@bjrn.nu>"
+pkgname=vemanager
+pkgver=1.2.2
+pkgrel=0
+upstream_author="bjornwiberg"
+category="apps"
+pkgdesc="Browse, install, remove and upgrade mods on the tablet itself, without a computer"
+url="https://github.com/$upstream_author/veManager"
+arch="aarch64 armv7"
+license="GPL-3.0"
+depends="appload"
+readmeurl="https://raw.githubusercontent.com/$upstream_author/veManager/appload-v$pkgver/remarkable/README.md"
+
+source="
+veManager-$pkgver.tar.gz::https://github.com/$upstream_author/veManager/archive/refs/tags/appload-v$pkgver.tar.gz
+"
+builddir="$srcdir/veManager-appload-v$pkgver"
+
+image() {
+	echo "eeems/vellum-toolchain:6.0.112-$CARCH"
+}
+
+build() {
+	case "$CARCH" in
+	aarch64) _goarch="arm64" ;;
+	armv7) _goarch="arm" ;;
+	*)
+		echo "Invalid CARCH: $CARCH"
+		exit 1
+		;;
+	esac
+
+	cd "$builddir"
+	VERSION="$pkgver" scripts/remarkable/build-app.sh build "$_goarch" /usr/lib/qt6/libexec/rcc
+}
+
+package() {
+	_appdir="$pkgdir"/home/root/xovi/exthome/appload/vemanager
+
+	install -Dm755 "$builddir"/build/vemanager/backend/entry "$_appdir"/backend/entry
+	install -Dm644 "$builddir"/build/vemanager/resources.rcc "$_appdir"/resources.rcc
+	install -Dm644 "$builddir"/build/vemanager/manifest.json "$_appdir"/manifest.json
+	install -Dm644 "$builddir"/build/vemanager/icon.png "$_appdir"/icon.png
+}
+
+postdeinstall() {
+	if [ "$VELLUM_PURGE" = "1" ]; then
+		rm -rf /home/root/.config/veManager
+	fi
+}
+
+sha512sums="
+86d1d901f0235a0650015084781531b72f005efbf59509f04e117c79d6dcfeb87380e79ccd96a538f85d6ce2a1ddedba6969e472fbf3a6509837923de001b67a  veManager-1.2.2.tar.gz
+"
