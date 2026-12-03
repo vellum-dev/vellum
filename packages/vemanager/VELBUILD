@@ -1,6 +1,6 @@
 maintainer="Björn Wiberg <b@bjrn.nu>"
 pkgname=vemanager
-pkgver=1.2.1
+pkgver=1.2.2
 pkgrel=0
 upstream_author="bjornwiberg"
 category="apps"
@@ -50,5 +50,5 @@ postdeinstall() {
 }
 
 sha512sums="
-352ff1dac261751db2407c712d0e724552b4fdd519b6d218cfb709dd5c6b32e6d846d24c141ff1c3ad0e94539cce05429d792d8255de6ec3629e92d334c193f4  veManager-1.2.1.tar.gz
+86d1d901f0235a0650015084781531b72f005efbf59509f04e117c79d6dcfeb87380e79ccd96a538f85d6ce2a1ddedba6969e472fbf3a6509837923de001b67a  veManager-1.2.2.tar.gz
 "
