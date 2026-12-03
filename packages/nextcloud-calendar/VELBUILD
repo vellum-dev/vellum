@@ -70,8 +70,6 @@ package() {
 		"$notices/licenses/reTaskable-GPL-3.0-only.txt"
 	install -Dm644 "$bundle/licenses/rrule-go-MIT.txt" \
 		"$notices/licenses/rrule-go-MIT.txt"
-	echo "$url/archive/refs/tags/v$pkgver.tar.gz" > \
-		"$notices/SOURCES"
 }
 
 sha512sums='04da5c3f21a35aef0befc700dae43ed0739c55d3f7e03c10750f661ebe7c474814452b38faf4d80e101909035a878a76de14a4498d567cbb4b58c901f0b38be4
