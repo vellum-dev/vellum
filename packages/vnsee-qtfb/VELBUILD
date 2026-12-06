@@ -1,7 +1,7 @@
 maintainer="Interloper <45214659+0xdeb7ef@users.noreply.github.com>"
 pkgname=vnsee-qtfb
 pkgver=1.1.1
-pkgrel=1
+pkgrel=2
 upstream_author="asivery"
 category="apps"
 pkgdesc="VNC client for the reMarkable tablet allowing you to use the device as a second screen"
@@ -10,7 +10,7 @@ license="GPL-3.0"
 arch="aarch64 armv7"
 depends="!rmppure launcher"
 replaces="vnsee-qtfb-rm1 vnsee-qtfb-rm2 vnsee-qtfb-rmpp vnsee-qtfb-rmppm"
-_commit="704af75bb5f053f052683d2db8d5ddfe4f50a7d2"
+_commit="5b220964df149943a7a2e5033feab4a1eae9321d"
 readmeurl="https://raw.githubusercontent.com/$upstream_author/vnsee/$_commit/README.md"
 
 source="
