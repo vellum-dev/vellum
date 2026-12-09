@@ -20,11 +20,6 @@ options="strip tracedeps"
 package() {
 	install -Dm644 "$srcdir"/keyboardQuickSwitch.qmd \
 		"$pkgdir"/home/root/xovi/exthome/qt-resource-rebuilder/keyboardQuickSwitch.qmd
-
-	install -Dm644 "$srcdir"/LICENSE \
-		"$pkgdir"/home/root/.vellum/licenses/$pkgname/LICENSE
-	echo "https://github.com/vivimage/remarkable-russian-keyboard" > \
-		"$pkgdir"/home/root/.vellum/licenses/$pkgname/SOURCES
 }
 sha512sums='
 f0fa2ae0a7ece69b3d33a2456fa18f02ee5c6a752bbed5e6d127ac1d4e4a21c87241a8914fc75bafa78768c79a969539c79f5b5c926266292bcc0973b37d459c  keyboardQuickSwitch.qmd
