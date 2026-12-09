@@ -20,11 +20,6 @@ options="strip tracedeps"
 package() {
 	install -Dm644 "$srcdir"/russian-keyboard.rcc \
 		"$pkgdir"/home/root/xovi/exthome/qt-resource-rebuilder/russian-keyboard.rcc
-
-	install -Dm644 "$srcdir"/LICENSE \
-		"$pkgdir"/home/root/.vellum/licenses/$pkgname/LICENSE
-	echo "https://github.com/vivimage/remarkable-russian-keyboard" > \
-		"$pkgdir"/home/root/.vellum/licenses/$pkgname/SOURCES
 }
 sha512sums='
 b6fdaa7cbd904cc7d1cb3e81b8c66d412148b5617a1ca62db1f27e92259aeb5cb9fb4e4770de6598269b99a45a009ff338bff56cf74e7a8a0b7b5fbb2ebf2680  russian-keyboard.rcc
