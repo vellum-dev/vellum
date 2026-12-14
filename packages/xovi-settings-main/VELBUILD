@@ -1,4 +1,5 @@
 maintainer="Wajsar Josef <Wajsar.Josef@hotmail.com>"
+status="unmaintained"
 pkgname=xovi-settings-main
 pkgver=1.0.0
 pkgrel=1

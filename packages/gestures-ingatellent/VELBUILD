@@ -1,4 +1,5 @@
 maintainer="Mitchell Scott <mitchell@scottlabs.io>"
+status="unmaintained"
 pkgname=gestures-ingatellent
 pkgver=1.0.3
 pkgrel=1
