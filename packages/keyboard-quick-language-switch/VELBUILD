@@ -15,7 +15,6 @@ source="
 https://raw.githubusercontent.com/$upstream_author/remarkable-russian-keyboard/$_commit/keyboardQuickSwitch.qmd
 https://raw.githubusercontent.com/$upstream_author/remarkable-russian-keyboard/$_commit/LICENSE
 "
-options="strip tracedeps"
 
 package() {
 	install -Dm644 "$srcdir"/keyboardQuickSwitch.qmd \
