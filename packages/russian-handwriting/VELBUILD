@@ -6,41 +6,53 @@ upstream_author="vivimage"
 category="ui"
 pkgdesc="Add Russian to the handwriting conversion languages (in place of Icelandic)."
 url="https://github.com/vivimage/remarkable-russian-keyboard"
-arch="aarch64"
+arch="aarch64 armv7"
 license="MIT"
-depends="!rm1 !rm2 !rmpp !rmppm xovi remarkable-os>=3.28 remarkable-os<3.29"
-_commit="ac7e7e759238e97af759590126f3857e6ef0bb94"
+depends="xovi remarkable-os>=3.28 remarkable-os<3.29"
+_commit="726f738f19ef369cbe6ca90097a05d4c716972e9"
 _xovi_ver="0.3.3"
 readmeurl="https://raw.githubusercontent.com/$upstream_author/remarkable-russian-keyboard/$_commit/README.md"
 source="
 remarkable-russian-keyboard-$_commit.tar.gz::https://github.com/$upstream_author/remarkable-russian-keyboard/archive/$_commit.tar.gz
 xovi-$_xovi_ver.tar.gz::https://github.com/asivery/xovi/archive/refs/tags/v$_xovi_ver.tar.gz
 "
-builddir="$srcdir/remarkable-russian-keyboard-$_commit"
+builddir="$srcdir/remarkable-russian-keyboard-$_commit/handwriting"
 
 image() {
-	echo "eeems/remarkable-toolchain:5.8.203-aarch64"
+	case "$CARCH" in
+	aarch64) echo "eeems/remarkable-toolchain:5.8.203-aarch64" ;;
+	armv7) echo "eeems/remarkable-toolchain:5.8.203-rm1" ;;
+	*)
+		echo "Invalid CARCH: $CARCH"
+		exit 1
+		;;
+	esac
 }
 
 build() {
 	set -e
-	cd "$builddir"/handwriting
-	. "$(find /opt/codex/chiappa -name 'environment-setup-*' -type f | head -n1)"
-	make russian-handwriting-aarch64.so \
-		CC_AARCH64="$CC" \
+	case "$CARCH" in
+	aarch64)
+		. "$(find /opt/codex/chiappa -name 'environment-setup-*' -type f | head -n1)"
+		_xovi_arch=aarch64
+		;;
+	armv7)
+		. "$(find /opt/codex/rm1 -name 'environment-setup-*' -type f | head -n1)"
+		_xovi_arch=arm32
+		;;
+	esac
+	cd "$builddir"
+	make russian-handwriting.so \
+		CC="$CC" \
+		XOVI_ARCH="$_xovi_arch" \
 		XOVI_REPO="$srcdir/xovi-$_xovi_ver"
 }
 
 package() {
-	install -Dm644 "$builddir"/handwriting/russian-handwriting-aarch64.so \
+	install -Dm644 "$builddir"/russian-handwriting.so \
 		"$pkgdir"/home/root/xovi/extensions.d/russian-handwriting.so
-
-	install -Dm644 "$builddir"/LICENSE \
-		"$pkgdir"/home/root/.vellum/licenses/$pkgname/LICENSE
-	echo "https://github.com/vivimage/remarkable-russian-keyboard" > \
-		"$pkgdir"/home/root/.vellum/licenses/$pkgname/SOURCES
 }
 sha512sums='
-5ef0df6dbcfa07beec99006e2c5749848d5a8d9f10852583808a8e18a6ee8bf7a7a017f8cc2cd96ef6f80c8a283be115d95696cabe4c9bf6101b3abb0ac10230  remarkable-russian-keyboard-ac7e7e759238e97af759590126f3857e6ef0bb94.tar.gz
+b0317975dc09007128eadc4b4e8c719bd72b3ea41b3d11d21e6a7d24dbd555cf2f5a77e2bfc77d4c4749abac538eaf6e89147596b7182d935fc2363d6d4996f9  remarkable-russian-keyboard-726f738f19ef369cbe6ca90097a05d4c716972e9.tar.gz
 d03861fab5b7954bd1b649cb443cf9ef36811014cb8602386119ed985304b899606a7d4669bcca27c4da9b81de868fb575c5fdb8c1fb26b942719cba8921ca0c  xovi-0.3.3.tar.gz
 '
