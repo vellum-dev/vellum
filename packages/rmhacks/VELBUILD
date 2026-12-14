@@ -1,4 +1,5 @@
 maintainer="Mitchell Scott <mitchell@scottlabs.io>"
+status="unmaintained"
 pkgname=rmhacks
 pkgver=0.0.11_pre4_git4
 pkgrel=3

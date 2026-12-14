@@ -1,4 +1,5 @@
 maintainer="Mitchell Scott <mitchell@scottlabs.io>"
+status="unmaintained"
 pkgname=enable-shortcuts-scroll-page
 pkgver=1.0.2
 pkgrel=3
