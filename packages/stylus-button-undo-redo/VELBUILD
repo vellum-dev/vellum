@@ -1,20 +1,20 @@
 maintainer="Mitchell Scott <mitchell@scottlabs.io>"
 pkgname=stylus-button-undo-redo
-pkgver=1.0.0
-pkgrel=8
+pkgver=1.0.1
+pkgrel=0
 upstream_author="rmitchellscott"
 category="ui"
 pkgdesc="Double-click stylus button to undo, triple-click to redo."
 url="https://github.com/rmitchellscott/xovi-qmd-extensions"
 arch="noarch"
 license="GPL-3.0-only"
-depends="qt-resource-rebuilder rm-stylus>=0.3.0 !shortcuts-to-choose-eraser !button-press-for-pen-change remarkable-os>=3.25 remarkable-os<3.30"
-_commit="34d505c412a28ae60eb031de5f6bd83e2e3ead2b"
+depends="qt-resource-rebuilder rm-stylus>=0.3.0 !shortcuts-to-choose-eraser !button-press-for-pen-change remarkable-os>=3.25 remarkable-os<3.31"
+_commit="2660d1f2b654cd1b9433d34981f54bef72347b7d"
 readmeurl="https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/README.md"
 changelogurl="https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/changelogs/stylus-button-undo-redo.md"
 donateurl="https://buymeacoffee.com/rmitchellscott"
 source="
-https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/3.28/stylusButtonUndoRedo.qmd
+https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/3.29/stylusButtonUndoRedo.qmd
 https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/LICENSE
 "
 options="strip tracedeps"
@@ -23,7 +23,7 @@ package() {
 	install -Dm644 "$srcdir"/stylusButtonUndoRedo.qmd \
 		"$pkgdir"/home/root/xovi/exthome/qt-resource-rebuilder/stylusButtonUndoRedo.qmd
 }
-sha512sums='8ed2a5dec3ab80b00e7278a83ededcf93e2532dd19f1a180dd1a0c68abebb5f37bd857a6c091d866c363d40380e7ad3662b8a77703edf3abcf6e02d002dc220d
+sha512sums='e8091ea95ba2b4e2f8d54a4040a33eef9ed12a471b772b46fac8b85db40b80e93dbc2c42c796a6cb2cd4b241dec4b2bbfd2ea29e6dd026cdcecee8073a301f51
 stylusButtonUndoRedo.qmd
 d361e5e8201481c6346ee6a886592c51265112be550d5224f1a7a6e116255c2f1ab8788df579d9b8372ed7bfd19bac4b6e70e00b472642966ab5b319b99a2686
 LICENSE'
