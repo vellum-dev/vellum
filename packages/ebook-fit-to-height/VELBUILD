@@ -1,14 +1,14 @@
 maintainer="Mitchell Scott <mitchell@scottlabs.io>"
 pkgname=ebook-fit-to-height
 pkgver=0.1.1
-pkgrel=1
+pkgrel=2
 upstream_author="rmitchellscott"
 category="fixes ui"
 pkgdesc="Show ebooks fit-to-height on the Paper Pro Move, matching 3.27 behavior on later versions."
 url="https://github.com/rmitchellscott/rm-ebook-fit-to-height"
 arch="aarch64"
 license="GPL-3.0-only"
-depends="xovi !rm1 !rm2 !rmpp !rmppure remarkable-os>=3.29 remarkable-os<3.30"
+depends="xovi-extensions !rm1 !rm2 !rmpp !rmppure remarkable-os>=3.29 remarkable-os<3.30"
 _xovi_ver="0.3.3"
 _commit="f1e4ecc89c585f9efe453c153cf2004319a69956"
 readmeurl="https://raw.githubusercontent.com/$upstream_author/rm-ebook-fit-to-height/$_commit/README.md"
