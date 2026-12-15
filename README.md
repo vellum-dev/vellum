@@ -114,8 +114,8 @@ sha512sums="
 Use `!package-name` in `depends=` to declare that your package cannot be installed alongside another:
 
 ```sh
-depends="xovi !other-extension"           # conflicts with other-extension
-depends="xovi !other-extension>1.0"       # conflicts with other-extension versions >1.0
+depends="xovi-extensions !other-extension"           # conflicts with other-extension
+depends="xovi-extensions !other-extension>1.0"       # conflicts with other-extension versions >1.0
 ```
 
 ### Versioning
