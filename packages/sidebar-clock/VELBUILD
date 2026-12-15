@@ -1,19 +1,19 @@
 maintainer="NohamR <noham@noh.am>"
 status="maintained"
 pkgname=sidebar-clock
-pkgver=1.1.0
-pkgrel=1
+pkgver=1.1.1
+pkgrel=0
 upstream_author="NohamR"
 category="ui"
 pkgdesc="Adds a live clock to the library sidebar; tap the entry to toggle seconds display."
 url="https://github.com/NohamR/xovi-qmd-extensions"
 arch="noarch"
 license="MIT"
-depends="qt-resource-rebuilder remarkable-os>=3.27 remarkable-os<3.28"
-_commit="28fe82a3bca3f13b3834d73755f85b12448190ea"
+depends="qt-resource-rebuilder remarkable-os>=3.28 remarkable-os<3.31"
+_commit="1325cde71ed692f33b0d5d7518f0a0b32e6b4c58"
 readmeurl="https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/README.md"
 source="
-clock.qmd::https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/3.27.3.0/clock.qmd
+clock.qmd::https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/3.29.1.0/clock.qmd
 LICENSE::https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/LICENSE
 "
 options="strip tracedeps"
@@ -23,6 +23,6 @@ package() {
 		"$pkgdir/home/root/xovi/exthome/qt-resource-rebuilder/clock.qmd"
 }
 sha512sums="
-1e4a0e43a28fc8be15453e44cc86707a557f34b29e692f18e66e7651b62eb5bb33992eec9cc12c8e1afbf03d80280b8b35a8d48d56626b75fb250b4bb02f5bdd  clock.qmd
+dc6ea8de4eeef6c54deb03447e786681236cfb292c25a92df4b1d6752836c273a048911b41d8b8a566c3a3862e2c6466c32c63d70d1b0770cd3b2e2a0949a2e4  clock.qmd
 f0ca1d1c12e36cf1a6ea8a55e96186b2157d168bebf838704f18b9eaea043c98993ea25a8e99e2b704065534dd7f9a5e3a563b856a57d97eef40c057b2df4caa  LICENSE
 "

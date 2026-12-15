@@ -1,19 +1,19 @@
 maintainer="NohamR <noham@noh.am>"
 status="maintained"
 pkgname=battery-percentage
-pkgver=1.0.0
-pkgrel=1
+pkgver=1.0.1
+pkgrel=0
 upstream_author="NohamR"
 category="ui"
 pkgdesc="Shows the battery percentage next to the battery icon in the main view header."
 url="https://github.com/NohamR/xovi-qmd-extensions"
 arch="noarch"
 license="MIT"
-depends="qt-resource-rebuilder remarkable-os>=3.27 remarkable-os<3.28"
-_commit="86e43a4d8d26c49abcc81f149245ff1f52961124"
+depends="qt-resource-rebuilder remarkable-os>=3.29 remarkable-os<3.31"
+_commit="1325cde71ed692f33b0d5d7518f0a0b32e6b4c58"
 readmeurl="https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/README.md"
 source="
-batteryPercentage.qmd::https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/3.27.3.0/batteryPercentage.qmd
+batteryPercentage.qmd::https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/3.29.1.0/batteryPercentage.qmd
 LICENSE::https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/LICENSE
 "
 options='strip tracedeps'
@@ -23,6 +23,6 @@ package() {
 		"$pkgdir/home/root/xovi/exthome/qt-resource-rebuilder/batteryPercentage.qmd"
 }
 sha512sums="
-572481c9cd779abe092b14034fcdb04cfba537fb21e83f51dd27084d63493602a5051894f86ffddc1b59b361ef5a6af7ec44c991f26cdec53bf916f8942e5b5c  batteryPercentage.qmd
+baa273f75750d8f423ef3fc28067dad2def4cce2e77b6303e2e06a3e7691022839af539c2c46df9da148ed91b6e5e4695cf5ea56351f27dd20994da4bb33516a  batteryPercentage.qmd
 f0ca1d1c12e36cf1a6ea8a55e96186b2157d168bebf838704f18b9eaea043c98993ea25a8e99e2b704065534dd7f9a5e3a563b856a57d97eef40c057b2df4caa  LICENSE
 "

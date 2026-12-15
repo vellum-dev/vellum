@@ -2,18 +2,18 @@ maintainer="NohamR <noham@noh.am>"
 status="maintained"
 pkgname=quicksettings-timer
 pkgver=1.0.0
-pkgrel=1
+pkgrel=2
 upstream_author="NohamR"
 category="ui"
 pkgdesc="Adds a countdown timer and stopwatch to the quick settings panel."
 url="https://github.com/NohamR/xovi-qmd-extensions"
 arch="noarch"
 license="MIT"
-depends="qt-resource-rebuilder remarkable-os>=3.24 remarkable-os<3.28"
-_commit="404c970f3602a970e899fe150245826552d5614d"
+depends="qt-resource-rebuilder remarkable-os>=3.24 remarkable-os<3.31"
+_commit="1325cde71ed692f33b0d5d7518f0a0b32e6b4c58"
 readmeurl="https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/README.md"
 source="
-quickSettingsTimer.qmd::https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/3.27.3.0/quickSettingsTimer.qmd
+quickSettingsTimer.qmd::https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/3.29.1.0/quickSettingsTimer.qmd
 LICENSE::https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/LICENSE
 "
 options="!check !fhs"

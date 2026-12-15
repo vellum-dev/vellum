@@ -1,19 +1,19 @@
 maintainer="NohamR <noham@noh.am>"
 status="maintained"
 pkgname=uncompress-dock
-pkgver=1.1.0
-pkgrel=1
+pkgver=1.1.1
+pkgrel=0
 upstream_author="NohamR"
 category="ui"
 pkgdesc="Replaces the More menu in the document dock with dedicated notebook, folder, and quick sheet buttons."
 url="https://github.com/NohamR/xovi-qmd-extensions"
 arch="noarch"
 license="MIT"
-depends="qt-resource-rebuilder remarkable-os>=3.27 remarkable-os<3.28"
-_commit="86e43a4d8d26c49abcc81f149245ff1f52961124"
+depends="qt-resource-rebuilder remarkable-os>=3.28 remarkable-os<3.31"
+_commit="1325cde71ed692f33b0d5d7518f0a0b32e6b4c58"
 readmeurl="https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/README.md"
 source="
-uncompressDock.qmd::https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/3.27.3.0/uncompressDock.qmd
+uncompressDock.qmd::https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/3.29.1.0/uncompressDock.qmd
 LICENSE::https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/LICENSE
 "
 options="strip tracedeps"
@@ -23,6 +23,6 @@ package() {
 		"$pkgdir/home/root/xovi/exthome/qt-resource-rebuilder/uncompressDock.qmd"
 }
 sha512sums="
-745dab2e884d1efb4cd3b757433951736f17abcd72b2b493e2c661e48e058fefe91d6d7c4f1085b5897bac8d957267c3b82024cdf5be377992688c2039c16780  uncompressDock.qmd
+c36d51214e53c50168492c4c60b88bb3ac828d039cdac678016af88d4259cd54ee2e6a8507910a12d7c07a48855e3fafa15615241e3a98b60f57b213c3f29a4f  uncompressDock.qmd
 f0ca1d1c12e36cf1a6ea8a55e96186b2157d168bebf838704f18b9eaea043c98993ea25a8e99e2b704065534dd7f9a5e3a563b856a57d97eef40c057b2df4caa  LICENSE
 "
