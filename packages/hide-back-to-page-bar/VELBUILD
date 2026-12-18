@@ -1,19 +1,19 @@
 maintainer="Alessio Faraci <contact@afaraci.com>"
 pkgname=hide-back-to-page-bar
-pkgver=1.1.0
-pkgrel=1
+pkgver=1.1.1
+pkgrel=0
 upstream_author="alefaraci"
 category="ui"
 pkgdesc="Hides the native Back-to-page-N bar shown after following a PDF hyperlink"
 url="https://github.com/alefaraci/xovi-qmd-extensions"
 arch="noarch"
 license="GPL-3.0-only"
-depends="qt-resource-rebuilder !hide-hyperlink-back-button remarkable-os>=3.28 remarkable-os<3.29"
-_commit="3bae56d51fd4f14b4bde87f2cfbc292af25ae9f6"
+depends="qt-resource-rebuilder !hide-hyperlink-back-button remarkable-os>=3.29 remarkable-os<3.30"
+_commit="b101dfad48b60614c1d086a7bd0354ada9faf353"
 readmeurl="https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/README.md#hidebacktopagebar"
 donateurl="https://buymeacoffee.com/afaraci"
 source="
-https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/3.28/hideBackToPageBar.qmd
+https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/3.29/hideBackToPageBar.qmd
 https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/LICENSE
 "
 options="strip tracedeps"

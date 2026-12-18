@@ -1,19 +1,19 @@
 maintainer="Alessio Faraci <contact@afaraci.com>"
 pkgname=link-from-selection
-pkgver=1.2.2
-pkgrel=1
+pkgver=1.2.3
+pkgrel=0
 upstream_author="alefaraci"
 category="ui"
 pkgdesc="On-page links from a lasso selection: jump to a page in this or another document"
 url="https://github.com/alefaraci/xovi-qmd-extensions"
 arch="noarch"
 license="GPL-3.0-only"
-depends="qt-resource-rebuilder remarkable-os>=3.28 remarkable-os<3.29"
-_commit="f022e927ce6dfdd2ba5fe4615eeb3791328d3069"
+depends="qt-resource-rebuilder remarkable-os>=3.29 remarkable-os<3.30"
+_commit="b101dfad48b60614c1d086a7bd0354ada9faf353"
 readmeurl="https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/README.md#linkfromselection"
 donateurl="https://buymeacoffee.com/afaraci"
 source="
-https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/3.28/linkFromSelection.qmd
+https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/3.29/linkFromSelection.qmd
 https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/LICENSE
 "
 options="strip tracedeps"
@@ -23,6 +23,6 @@ package() {
 		"$pkgdir"/home/root/xovi/exthome/qt-resource-rebuilder/linkFromSelection.qmd
 }
 sha512sums="
-469dea6e313a5bed25687134f4763b1de8b0df2807be1c84a01b909cad2d21bc26b386a5e3009b7577c6cb840d75c02ba58f131cf24c103e09311f9b8ac11ac2  linkFromSelection.qmd
+95646170b20995d39c78649bfcd47c99f56ad74173ce011c31941dc15453cb77750a13688f7fb181ba55946190ee8d913298e2e4b5e1afb826d4571a8456b563  linkFromSelection.qmd
 6dbfcd77cdf7d1b8bede7d6c7b2d61943033da1bdd675a419af2f183798f7ece774fa9ae0b189d92200065704be2ba11fa0966e3f1d6edf9ffbb1b61cf60c73e  LICENSE
 "
