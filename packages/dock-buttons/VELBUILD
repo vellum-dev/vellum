@@ -1,19 +1,19 @@
 maintainer="Alessio Faraci <contact@afaraci.com>"
 pkgname=dock-buttons
-pkgver=1.1.0
-pkgrel=1
+pkgver=1.1.1
+pkgrel=0
 upstream_author="alefaraci"
 category="ui"
 pkgdesc="Adds My Files / Favorites / Tags / Trash shortcut buttons to the homepage dock"
 url="https://github.com/alefaraci/xovi-qmd-extensions"
 arch="noarch"
 license="GPL-3.0-only"
-depends="qt-resource-rebuilder !fav-tag-button remarkable-os>=3.28 remarkable-os<3.29"
-_commit="3bae56d51fd4f14b4bde87f2cfbc292af25ae9f6"
+depends="qt-resource-rebuilder !fav-tag-button remarkable-os>=3.29 remarkable-os<3.30"
+_commit="b101dfad48b60614c1d086a7bd0354ada9faf353"
 readmeurl="https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/README.md#dockbuttons"
 donateurl="https://buymeacoffee.com/afaraci"
 source="
-https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/3.28/dockButtons.qmd
+https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/3.29/dockButtons.qmd
 https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/LICENSE
 "
 options='strip tracedeps'
@@ -23,6 +23,6 @@ package() {
 		"$pkgdir"/home/root/xovi/exthome/qt-resource-rebuilder/dockButtons.qmd
 }
 sha512sums="
-08e44df7cdf3d2acd2daa61cdb3b57c23aa39765ea3679e5f522ca177bc0e3df49d2aead6fe1998e48250ecad3176a5dc915235a81ee52ca9e50ca41792fe794  dockButtons.qmd
+087ab42e08598200f547483c064e5138e1eae353e2eb53f234d3b17ca317209a04ca1bd8aaa912f9b7e3319804fdcb0627b2040c0728f7fe58e53863bfe074e2  dockButtons.qmd
 6dbfcd77cdf7d1b8bede7d6c7b2d61943033da1bdd675a419af2f183798f7ece774fa9ae0b189d92200065704be2ba11fa0966e3f1d6edf9ffbb1b61cf60c73e  LICENSE
 "

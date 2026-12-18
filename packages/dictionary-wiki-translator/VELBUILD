@@ -1,19 +1,19 @@
 maintainer="Alessio Faraci <contact@afaraci.com>"
 pkgname=dictionary-wiki-translator
-pkgver=1.1.0
-pkgrel=1
+pkgver=1.1.1
+pkgrel=0
 upstream_author="alefaraci"
 category="ui"
 pkgdesc="Adds integrated dictionary, Wikipedia, and translation capabilities for PDFs and EPUBs"
 url="https://github.com/alefaraci/xovi-qmd-extensions"
 arch="noarch"
 license="GPL-3.0-only"
-depends="qt-resource-rebuilder qt-command-executor remarkable-os>=3.28 remarkable-os<3.29"
-_commit="3bae56d51fd4f14b4bde87f2cfbc292af25ae9f6"
+depends="qt-resource-rebuilder qt-command-executor remarkable-os>=3.29 remarkable-os<3.30"
+_commit="b101dfad48b60614c1d086a7bd0354ada9faf353"
 readmeurl="https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/README.md#dictionary"
 donateurl="https://buymeacoffee.com/afaraci"
 source="
-https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/3.28/dictionaryWikiTranslator.qmd
+https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/3.29/dictionaryWikiTranslator.qmd
 https://raw.githubusercontent.com/$upstream_author/xovi-qmd-extensions/$_commit/LICENSE
 "
 options="!check !fhs"
@@ -31,6 +31,6 @@ postdeinstall() {
 }
 
 sha512sums="
-b073290da663a9178ec7152ecaf7add0df872f239a3910f29bc386b76e11c936c4d0bd076f798c7c3afcf4f05ced71bc92ba0bdeeece6a0e72ae21bf9def49bc  dictionaryWikiTranslator.qmd
+1c5630a5d19cbdc33880c28409f2517731747fec461cc383b581363857706a2d84cba4c3ec9ee58867dc4a5c2b1a9d499ca55a668f28210c01d0dc34cd070c6e  dictionaryWikiTranslator.qmd
 6dbfcd77cdf7d1b8bede7d6c7b2d61943033da1bdd675a419af2f183798f7ece774fa9ae0b189d92200065704be2ba11fa0966e3f1d6edf9ffbb1b61cf60c73e  LICENSE
 "
