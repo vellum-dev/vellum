@@ -8,7 +8,7 @@ pkgdesc="Add Russian to the handwriting conversion languages (in place of Icelan
 url="https://github.com/vivimage/remarkable-russian-keyboard"
 arch="aarch64 armv7"
 license="MIT"
-depends="xovi remarkable-os>=3.28 remarkable-os<3.29"
+depends="xovi-extensions remarkable-os>=3.28 remarkable-os<3.29"
 _commit="726f738f19ef369cbe6ca90097a05d4c716972e9"
 _xovi_ver="0.3.3"
 readmeurl="https://raw.githubusercontent.com/$upstream_author/remarkable-russian-keyboard/$_commit/README.md"
