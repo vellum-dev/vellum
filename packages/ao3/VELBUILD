@@ -1,0 +1,68 @@
+maintainer="fairlygood <hello@fairlygood.net>"
+pkgname=ao3
+pkgver=1.0.1
+pkgrel=0
+upstream_author="fairlygood"
+category="apps"
+pkgdesc="Browse Archive of Our Own: filters, work info, save works as EPUB"
+url="https://github.com/$upstream_author/rm-ao3"
+arch="aarch64 armv7"
+license="MIT"
+depends="appload librarian xovi-message-broker"
+readmeurl="https://raw.githubusercontent.com/$upstream_author/rm-ao3/v$pkgver/README.md"
+_commit="479cb59ef83bf6cc41b6b13a414d224842bfb560"
+
+source="
+$pkgname-$pkgver.tar.gz::https://github.com/$upstream_author/rm-ao3/archive/$_commit.tar.gz
+https://raw.githubusercontent.com/$upstream_author/rm-ao3/v$pkgver/LICENSE
+"
+builddir="$srcdir/rm-ao3-$_commit"
+
+image(){
+	echo "eeems/vellum-toolchain:6.0.112-$CARCH"
+}
+
+build() {
+	set -e
+	PATH="$PATH:/usr/local/bin"
+
+	case "$CARCH" in
+	aarch64) _goarch="arm64" _goarm="" ;;
+	armv7) _goarch="arm" _goarm="7" ;;
+	*)
+		echo "Invalid CARCH: $CARCH"
+		exit 1
+		;;
+	esac
+
+	mkdir -p "$builddir"/build
+	cd "$builddir"/backend
+	GOOS=linux GOARCH="$_goarch" GOARM="$_goarm" CGO_ENABLED=0 go build \
+		-buildvcs=false -trimpath -ldflags="-s -w" \
+		-o "$builddir"/build/entry .
+
+	cd "$builddir"
+	rcc --binary -o build/resources.rcc application.qrc
+}
+
+package() {
+	set -e
+	_appdir="$pkgdir"/home/root/xovi/exthome/appload/ao3-rm
+
+	install -Dm644 "$builddir"/manifest.json "$_appdir"/manifest.json
+	install -Dm644 "$builddir"/build/resources.rcc "$_appdir"/resources.rcc
+	install -Dm644 "$builddir"/icon.png "$_appdir"/icon.png
+	install -Dm755 "$builddir"/build/entry "$_appdir"/backend/entry
+}
+
+predeinstall() {
+	if [ "$VELLUM_PURGE" = "1" ]; then
+		rm -rf /home/root/.config/ao3-rm
+		rm -rf /home/root/.cache/ao3-rm
+	fi
+}
+
+sha512sums='
+15e3072e48c59d7dd24e0b3f826495774b0073f30ea14e21ff991ae22626e9b9c9a3da0156039bdf2a0f403708c5a46a7707e380a7157c6391df77e025498010  ao3-1.0.1.tar.gz
+bb7d169c4214347f55d8f6a3fcfbab15d20bce3dee56a8b5412f301aedb20f34f690ffeccb9a1de2ddebf618055f006ea32c760dc0368099526785fd07e82770  LICENSE
+'
