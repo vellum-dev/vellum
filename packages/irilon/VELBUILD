@@ -1,55 +1,71 @@
-maintainer="fairlygood <irilonbrowser@fairlygood.net>"
+maintainer="fairlygood <hello@fairlygood.net>"
 pkgname=irilon
-pkgver=1.0.1
-pkgrel=1
+pkgver=1.1.0
+pkgrel=0
 upstream_author="fairlygood"
 category="apps"
-pkgdesc="Gemini protocol browser for reMarkable tablets"
-url="https://github.com/fairlygood/rm-irilon-browser"
+pkgdesc="Gemini and Gopher browser for reMarkable tablets"
+url="https://github.com/$upstream_author/rm-irilon-browser"
 arch="aarch64 armv7"
 license="MIT"
 depends="appload"
 readmeurl="https://raw.githubusercontent.com/$upstream_author/rm-irilon-browser/v$pkgver/README.md"
+_commit="a0fea8846fdb0ea6fbc59a6ca3e740506e840e22"
 
 source="
-https://github.com/$upstream_author/rm-irilon-browser/releases/download/v$pkgver/irilon-$pkgver-arm64.zip
-https://github.com/$upstream_author/rm-irilon-browser/releases/download/v$pkgver/irilon-$pkgver-armv7.zip
+$pkgname-$pkgver.tar.gz::https://github.com/$upstream_author/rm-irilon-browser/archive/$_commit.tar.gz
 https://raw.githubusercontent.com/$upstream_author/rm-irilon-browser/v$pkgver/LICENSE
 "
+builddir="$srcdir/rm-irilon-browser-$_commit"
 
-unpack() {
+image(){
+	echo "eeems/vellum-toolchain:6.0.112-$CARCH"
+}
+
+build() {
+	set -e
+	PATH="$PATH:/usr/local/bin"
+
 	case "$CARCH" in
-	aarch64) archive="$srcdir/irilon-$pkgver-arm64.zip" ;;
-	armv7) archive="$srcdir/irilon-$pkgver-armv7.zip" ;;
+	aarch64) _goarch="arm64" _goarm="" ;;
+	armv7) _goarch="arm" _goarm="7" ;;
+	*)
+		echo "Invalid CARCH: $CARCH"
+		exit 1
+		;;
 	esac
-	unzip -q -o "$archive" -d "$srcdir/_unpacked"
-	mkdir -p "$srcdir/app"
-	cp -a "$srcdir"/_unpacked/irilon-*/. "$srcdir/app/"
+
+	mkdir -p "$builddir"/build
+	cd "$builddir"/backend
+	GOOS=linux GOARCH="$_goarch" GOARM="$_goarm" CGO_ENABLED=0 go build \
+		-buildvcs=false -trimpath -ldflags="-s -w" \
+		-o "$builddir"/build/entry .
+
+	cd "$builddir"
+	rcc --binary -o build/resources.rcc application.qrc
 }
 
 package() {
-	install -Dm644 "$srcdir/app/manifest.json" \
-		"$pkgdir"/home/root/xovi/exthome/appload/irilon/manifest.json
-	install -Dm644 "$srcdir/app/resources.rcc" \
-		"$pkgdir"/home/root/xovi/exthome/appload/irilon/resources.rcc
-	install -Dm644 "$srcdir/app/icon.png" \
-		"$pkgdir"/home/root/xovi/exthome/appload/irilon/icon.png
-	install -Dm755 "$srcdir/app/backend/entry" \
-		"$pkgdir"/home/root/xovi/exthome/appload/irilon/backend/entry
+	set -e
+	_appdir="$pkgdir"/home/root/xovi/exthome/appload/irilon
+
+	install -Dm644 "$builddir"/manifest.json "$_appdir"/manifest.json
+	install -Dm644 "$builddir"/build/resources.rcc "$_appdir"/resources.rcc
+	install -Dm644 "$builddir"/icon.png "$_appdir"/icon.png
+	install -Dm755 "$builddir"/build/entry "$_appdir"/backend/entry
 }
 
 predeinstall() {
 	if [ "$VELLUM_PURGE" = "1" ]; then
+		rm -rf /home/root/.config/irilon
+		rm -rf /home/root/.cache/irilon
+		# Files written by 1.0.1 and earlier, which lived in the home directory.
 		rm -f /home/root/.irilon-settings.json
 		rm -f /home/root/.gemini-certificates.json
 	fi
 }
 
 sha512sums='
-85356c07aefe78c24a803f5e597c5a0dc93c55c36e8dd57dfac3e41f355a156feed98c7bdcf92124816cbb8d9f12dedfea17d267545c922a1c58730001b3d4a4
-irilon-1.0.1-arm64.zip
-c8532553324ba7d1ca428399839d3ec565548b96fd5bba22efc648d2dfdf8b9d24f9c4237d40a074e131891efe0ea5b3ee2816f4c00268f4717801f84d81e95c
-irilon-1.0.1-armv7.zip
-9ed7504d5b7dca23ad816e6fff2562d17acd262ecab104917fd44ff907ad04a795ca467374e0ebc1fbd3c7739540e4b76f3556c1377f4ee6a73bdaa045e08011
-LICENSE
+0122211c1c61f52bd2d914edf6e37aeab0269d004e4458ea2d05ef9e5d8461a1d59b310173d81b177bb9887b7be987c267aee507c9cd585c19a0e4786ca5dd7b  irilon-1.1.0.tar.gz
+9ed7504d5b7dca23ad816e6fff2562d17acd262ecab104917fd44ff907ad04a795ca467374e0ebc1fbd3c7739540e4b76f3556c1377f4ee6a73bdaa045e08011  LICENSE
 '
