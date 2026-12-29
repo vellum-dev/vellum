@@ -72,8 +72,6 @@ package() {
 	install -Dm644 icon.png \
 		"$pkgdir"/home/root/xovi/exthome/appload/rm2manga/icon.png
 
-	install -Dm644 LICENSE \
-		"$pkgdir"/home/root/.vellum/licenses/$pkgname/LICENSE
 	install -Dm644 "$srcdir"/rakuyomi-"$_rakuyomi_ver"/LICENSE \
 		"$pkgdir"/home/root/.vellum/licenses/$pkgname/LICENSE.rakuyomi
 	printf '%s\n%s\n' \
