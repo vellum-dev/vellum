@@ -1,0 +1,49 @@
+maintainer="predmore <13223390+predmore@users.noreply.github.com>"
+pkgname=inkbloom
+pkgver=1.5.2
+pkgrel=0
+upstream_author="predmore"
+category="apps"
+pkgdesc="Offline tap-to-fill coloring book for reMarkable Paper Pro"
+url="https://github.com/$upstream_author/inkbloom"
+arch="noarch"
+license="MIT"
+depends="appload !rm1 !rm2 !rmppm !rmppure"
+readmeurl="https://raw.githubusercontent.com/$upstream_author/inkbloom/v$pkgver/README.md"
+
+source="$pkgname-$pkgver.tar.gz::https://github.com/$upstream_author/inkbloom/archive/refs/tags/v$pkgver.tar.gz"
+
+# The drawings are generated with Node 20+, newer than the toltec images have
+image="docker.io/library/node:24.24.0-bookworm"
+
+build() {
+	set -e
+	apt-get update
+	apt-get install -y --no-install-recommends \
+		python3-venv zip libegl1 libgl1 libxkbcommon0 libdbus-1-3
+
+	cd "$builddir"
+	# build.sh takes rcc and the thumbnail renderer from this venv
+	python3 -m venv .deps/venv
+	.deps/venv/bin/pip install pyside6-essentials==6.8.3
+	./build.sh
+}
+
+package() {
+	install -Dm644 dist/inkbloom/manifest.json \
+		"$pkgdir"/home/root/xovi/exthome/appload/inkbloom/manifest.json
+	install -Dm644 dist/inkbloom/resources.rcc \
+		"$pkgdir"/home/root/xovi/exthome/appload/inkbloom/resources.rcc
+	install -Dm644 dist/inkbloom/icon.png \
+		"$pkgdir"/home/root/xovi/exthome/appload/inkbloom/icon.png
+	install -Dm644 LICENSE \
+		"$pkgdir"/home/root/xovi/exthome/appload/inkbloom/LICENSE
+}
+
+predeinstall() {
+	if [ "$VELLUM_PURGE" = "1" ]; then
+		rm -rf /home/root/.config/inkbloom
+	fi
+}
+sha512sums='56b3101691105a9b49aa9cbf916db6d075b1fa13f043fb188793ebc5a9def82b7491c104bafdc86fc0a491c57dc948507121ee46deca5a054930a1ba874d572c
+inkbloom-1.5.2.tar.gz'
