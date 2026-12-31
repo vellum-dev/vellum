@@ -1,0 +1,317 @@
+maintainer="Erik Winblad <25140139+soulctcher@users.noreply.github.com>"
+pkgname=pallida
+pkgver=0.7.1
+pkgrel=0
+upstream_author="soulctcher"
+category="apps"
+pkgdesc="Web browser for the reMarkable Paper Pro. It is based on Firefox and is not officially associated with Mozilla or its products."
+url="https://github.com/$upstream_author/Pallida"
+arch="aarch64"
+license="MPL-2.0 AND LicenseRef-Pallida-Bundled-Components"
+depends="appload !rm1 !rm2 !rmppm !rmppmove !rmppure remarkable-os>=3.29.1.0 remarkable-os<3.30"
+readmeurl="https://raw.githubusercontent.com/$upstream_author/Pallida/v$pkgver/docs/catalog.md"
+changelogurl="https://raw.githubusercontent.com/$upstream_author/Pallida/v$pkgver/CHANGELOG.md"
+builddir="$srcdir/Pallida-06b78fb659beb7fbf4ed5446549c7da9efec8565"
+source="
+pallida-a04c1cf8b8b025b3-source.tar.gz::https://codeload.github.com/soulctcher/Pallida/tar.gz/06b78fb659beb7fbf4ed5446549c7da9efec8565
+pallida-351b322959bf9018-mozilla.asc.input::https://archive.mozilla.org/pub/firefox/releases/162.0.2/KEY
+pallida-0df8f34bad1867b5-SHA512SUMS.input::https://archive.mozilla.org/pub/firefox/releases/162.0.2/SHA512SUMS
+pallida-de9aa0575af19c1e-SHA512SUMS.asc.input::https://archive.mozilla.org/pub/firefox/releases/162.0.2/SHA512SUMS.asc
+pallida-b58124dd713b2f13-engine.tar.xz.input::https://archive.mozilla.org/pub/firefox/releases/162.0.2/linux-aarch64/en-US/firefox-162.0.2.tar.xz
+pallida-ce01ce289e8b7397-archive-key-13.asc.input::https://ftp-master.debian.org/keys/archive-key-13.asc
+pallida-8a7646da1b08d9d5-trixie.asc.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/dists/trixie/InRelease
+pallida-c1ca8a55a7f748a3-trixie.xz.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/dists/trixie/main/binary-arm64/Packages.xz
+pallida-154d0bf36a0fe1d9-trixie-source.xz.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/dists/trixie/main/source/Sources.xz
+pallida-83c60c99751141eb-archive-key-13-security.asc.input::https://ftp-master.debian.org/keys/archive-key-13-security.asc
+pallida-d8338eb9c425fce6-trixie-security.asc.input::https://snapshot.debian.org/archive/debian-security/20261231T210858Z/dists/trixie-security/InRelease
+pallida-19b17cb275ab3d63-trixie-security.xz.input::https://snapshot.debian.org/archive/debian-security/20261231T210858Z/dists/trixie-security/main/binary-arm64/Packages.xz
+pallida-bb325b21bbf63fc6-trixie-security-source.xz.input::https://snapshot.debian.org/archive/debian-security/20261231T210858Z/dists/trixie-security/main/source/Sources.xz
+pallida-fdfda0239dd54906-base-files.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/b/base-files/base-files_13.8+deb13u8_arm64.deb
+pallida-2f4e0a3a64b4c859-fonts-dejavu-core.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/f/fonts-dejavu/fonts-dejavu-core_2.37-8_all.deb
+pallida-39bb505b163ec38b-gcc-14-base.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/g/gcc-14/gcc-14-base_14.2.0-19_arm64.deb
+pallida-bd69c2a45eb348e0-libasound2t64.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/a/alsa-lib/libasound2t64_1.2.14-1+deb13u1_arm64.deb
+pallida-013d886f0e8b75bc-libatk-bridge2.0-0t64.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/a/at-spi2-core/libatk-bridge2.0-0t64_2.56.2-1+deb13u2_arm64.deb
+pallida-5df8f229da397411-libatk1.0-0t64.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/a/at-spi2-core/libatk1.0-0t64_2.56.2-1+deb13u2_arm64.deb
+pallida-46a017608375c770-libatomic1.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/g/gcc-14/libatomic1_14.2.0-19_arm64.deb
+pallida-ed85d8dc7771b851-libatspi2.0-0t64.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/a/at-spi2-core/libatspi2.0-0t64_2.56.2-1+deb13u2_arm64.deb
+pallida-2e036584cf9c9001-libblkid1.deb.input::https://snapshot.debian.org/archive/debian-security/20261231T210858Z/pool/updates/main/u/util-linux/libblkid1_2.41.5-0+deb13u1_arm64.deb
+pallida-0988203b5f491169-libbrotli1.deb.input::https://snapshot.debian.org/archive/debian-security/20261231T210858Z/pool/updates/main/b/brotli/libbrotli1_1.1.0-2+deb13u1_arm64.deb
+pallida-88909bde379d2e81-libbz2-1.0.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/b/bzip2/libbz2-1.0_1.0.8-6_arm64.deb
+pallida-71737078b2619d13-libc6.deb.input::https://snapshot.debian.org/archive/debian-security/20261231T210858Z/pool/updates/main/g/glibc/libc6_2.41-12+deb13u6_arm64.deb
+pallida-aa53747992b576d9-libcairo-gobject2.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/c/cairo/libcairo-gobject2_1.18.4-1+b1_arm64.deb
+pallida-d376d0b93f04e12d-libcairo2.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/c/cairo/libcairo2_1.18.4-1+b1_arm64.deb
+pallida-51712999447a38b2-libcap2.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/libc/libcap2/libcap2_2.75-10+deb13u1+b3_arm64.deb
+pallida-09ed5d137412be17-libcloudproviders0.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/libc/libcloudproviders/libcloudproviders0_0.3.6-2_arm64.deb
+pallida-97321e88912da926-libdatrie1.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/libd/libdatrie/libdatrie1_0.2.13-3+b1_arm64.deb
+pallida-ed232ae1277408c6-libdbus-1-3.deb.input::https://snapshot.debian.org/archive/debian-security/20261231T210858Z/pool/updates/main/d/dbus/libdbus-1-3_1.16.6-0+deb13u1_arm64.deb
+pallida-0508b45a0a0d1bab-libepoxy0.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/libe/libepoxy/libepoxy0_1.5.10-2_arm64.deb
+pallida-65ce52081ee798ed-libexpat1.deb.input::https://snapshot.debian.org/archive/debian-security/20261231T210858Z/pool/updates/main/e/expat/libexpat1_2.9.0-1~deb13u1_arm64.deb
+pallida-d5d78c07d099d61e-libffi8.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/libf/libffi/libffi8_3.4.8-2_arm64.deb
+pallida-1e831220a58a41fa-libfontconfig1.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/f/fontconfig/libfontconfig1_2.15.0-2.3_arm64.deb
+pallida-96f637fb82ea7828-libfreetype6.deb.input::https://snapshot.debian.org/archive/debian-security/20261231T210858Z/pool/updates/main/f/freetype/libfreetype6_2.13.3+dfsg-1+deb13u1_arm64.deb
+pallida-fb5dd6b0e9015341-libfribidi0.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/f/fribidi/libfribidi0_1.0.16-1_arm64.deb
+pallida-134d5404a297ccf3-libgcc-s1.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/g/gcc-14/libgcc-s1_14.2.0-19_arm64.deb
+pallida-62c3a1e51e290a80-libgdk-pixbuf-2.0-0.deb.input::https://snapshot.debian.org/archive/debian-security/20261231T210858Z/pool/updates/main/g/gdk-pixbuf/libgdk-pixbuf-2.0-0_2.42.12+dfsg-4+deb13u1_arm64.deb
+pallida-57593fa152a7868c-libglib2.0-0t64.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/g/glib2.0/libglib2.0-0t64_2.84.4-3~deb13u5_arm64.deb
+pallida-78a7637ed2b0c19a-libgraphite2-3.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/g/graphite2/libgraphite2-3_1.3.14-2+deb13u1_arm64.deb
+pallida-57942d1bed42a1e2-libgtk-3-0t64.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/g/gtk+3.0/libgtk-3-0t64_3.24.49-3_arm64.deb
+pallida-4c8e4ec66f355749-libgtk-3-common.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/g/gtk+3.0/libgtk-3-common_3.24.49-3_all.deb
+pallida-9aec8c552790728d-libharfbuzz0b.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/h/harfbuzz/libharfbuzz0b_10.2.0-1+deb13u1_arm64.deb
+pallida-380d763f1f9921e5-libjpeg62-turbo.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/libj/libjpeg-turbo/libjpeg62-turbo_2.1.5-4_arm64.deb
+pallida-4f12e55e922f45c6-libmount1.deb.input::https://snapshot.debian.org/archive/debian-security/20261231T210858Z/pool/updates/main/u/util-linux/libmount1_2.41.5-0+deb13u1_arm64.deb
+pallida-fd6736ba7514f04b-libpango-1.0-0.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/p/pango1.0/libpango-1.0-0_1.56.3-1_arm64.deb
+pallida-86e1dec890ad968e-libpangocairo-1.0-0.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/p/pango1.0/libpangocairo-1.0-0_1.56.3-1_arm64.deb
+pallida-8b364a0d9a789233-libpangoft2-1.0-0.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/p/pango1.0/libpangoft2-1.0-0_1.56.3-1_arm64.deb
+pallida-28d73c6d3148db7f-libpcre2-8-0.deb.input::https://snapshot.debian.org/archive/debian-security/20261231T210858Z/pool/updates/main/p/pcre2/libpcre2-8-0_10.46-1~deb13u3_arm64.deb
+pallida-0c4373d3998efe9b-libpixman-1-0.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/p/pixman/libpixman-1-0_0.44.0-3_arm64.deb
+pallida-36cb927a50dcb1c6-libpng16-16t64.deb.input::https://snapshot.debian.org/archive/debian-security/20261231T210858Z/pool/updates/main/libp/libpng1.6/libpng16-16t64_1.6.48-1+deb13u6_arm64.deb
+pallida-6d293368cee662c4-libselinux1.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/libs/libselinux/libselinux1_3.8.1-1_arm64.deb
+pallida-8a16eb948227fb65-libstdc++6.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/g/gcc-14/libstdc++6_14.2.0-19_arm64.deb
+pallida-e6b9d3d63fd0f36d-libsystemd0.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/s/systemd/libsystemd0_257.13-1~deb13u1_arm64.deb
+pallida-c8cc95204de73a04-libthai0.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/libt/libthai/libthai0_0.1.29-2+b1_arm64.deb
+pallida-fc5a909bc1d7fdff-libwayland-client0.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/w/wayland/libwayland-client0_1.23.1-3_arm64.deb
+pallida-e69222f9034ce56b-libwayland-cursor0.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/w/wayland/libwayland-cursor0_1.23.1-3_arm64.deb
+pallida-c76e3d8b41bb2f4b-libwayland-egl1.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/w/wayland/libwayland-egl1_1.23.1-3_arm64.deb
+pallida-a9599bdae3a22cc7-libx11-6.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/libx/libx11/libx11-6_1.8.12-1_arm64.deb
+pallida-919e132a18ea3149-libx11-xcb1.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/libx/libx11/libx11-xcb1_1.8.12-1_arm64.deb
+pallida-e3732593bf6c3cb1-libxau6.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/libx/libxau/libxau6_1.0.11-1_arm64.deb
+pallida-410a434f33877e98-libxcb-render0.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/libx/libxcb/libxcb-render0_1.17.0-2+b1_arm64.deb
+pallida-95675d162fbf5b42-libxcb-shm0.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/libx/libxcb/libxcb-shm0_1.17.0-2+b1_arm64.deb
+pallida-7a40df25c0f6bcca-libxcb1.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/libx/libxcb/libxcb1_1.17.0-2+b1_arm64.deb
+pallida-4a29c6fe37e03880-libxcomposite1.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/libx/libxcomposite/libxcomposite1_0.4.6-1_arm64.deb
+pallida-560eefba34f1eb92-libxcursor1.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/libx/libxcursor/libxcursor1_1.2.3-1_arm64.deb
+pallida-a359ce32593f2d2c-libxdamage1.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/libx/libxdamage/libxdamage1_1.1.6-1+b2_arm64.deb
+pallida-02795034122fd9f9-libxdmcp6.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/libx/libxdmcp/libxdmcp6_1.1.5-1_arm64.deb
+pallida-b89e9d7760a74d6b-libxext6.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/libx/libxext/libxext6_1.3.4-1+b3_arm64.deb
+pallida-6e064a57ea74aec9-libxfixes3.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/libx/libxfixes/libxfixes3_6.0.0-2+b4_arm64.deb
+pallida-ac52417724dc359a-libxi6.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/libx/libxi/libxi6_1.8.2-1_arm64.deb
+pallida-e660d82d87c55ce0-libxinerama1.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/libx/libxinerama/libxinerama1_1.1.4-3+b4_arm64.deb
+pallida-54e50fd98f0ff1eb-libxkbcommon0.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/libx/libxkbcommon/libxkbcommon0_1.7.0-2_arm64.deb
+pallida-fdc3774746033c38-libxrandr2.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/libx/libxrandr/libxrandr2_1.5.4-1+b3_arm64.deb
+pallida-fd65ba4ef854ff65-libxrender1.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/libx/libxrender/libxrender1_0.9.12-1_arm64.deb
+pallida-9113320bc5c59ea8-libxtst6.deb.input::https://snapshot.debian.org/archive/debian/20261231T210858Z/pool/main/libx/libxtst/libxtst6_1.2.5-1_arm64.deb
+pallida-b0e34b7056f3d19f-zlib1g.deb.input::https://snapshot.debian.org/archive/debian-security/20261231T210858Z/pool/updates/main/z/zlib/zlib1g_1.3.dfsg+really1.3.1-1+deb13u1_arm64.deb
+pallida-81ef224435efb5cb-v1.5.3.mod.input::https://proxy.golang.org/github.com/gorilla/websocket/@v/v1.5.3.mod
+pallida-e63ca93aa0d9810c-v1.5.3.info.input::https://proxy.golang.org/github.com/gorilla/websocket/@v/v1.5.3.info
+pallida-4eeff7d05a689155-v1.5.3.zip.input::https://proxy.golang.org/github.com/gorilla/websocket/@v/v1.5.3.zip
+"
+image="eeems/vellum-toolchain:6.0.112-aarch64"
+
+build() {
+	set -e
+	cd "$builddir"
+	mkdir -p build/cache
+	for input in "$srcdir"/pallida-*.input; do
+		name="${input##*/pallida-}"
+		name="${name#*-}"
+		cp "$input" "build/cache/${name%.input}"
+	done
+	python3 scripts/offline.py "$pkgver" "162.0.2" "20261231T210858Z"
+}
+
+package() {
+	set -e
+	_app="$pkgdir"/home/root/.vellum/share/pallida
+	install -d "$pkgdir"/home/root/.vellum/share
+	# Keep relative runtime links without inheriting the compiler user's UID.
+	cp -RP "$builddir"/build/arm64/Pallida "$_app"
+	cp -RP "$builddir"/build/runtime "$_app"/runtime
+	test -x "$_app"/backend/entry
+	test -x "$_app"/runtime/pallida/pallida-bin
+	test -s "$_app"/resources.rcc
+	install -Dm644 "$_app"/licenses/notices/README.txt \
+		"$pkgdir"/home/root/.vellum/licenses/pallida/LicenseRef-Pallida-Bundled-Components
+}
+
+# apk can unpack files even after a pre-install error. Keep all managed
+# files separate and register the app only when the launcher path is free.
+postinstall() {
+	apps=/home/root/xovi/exthome/appload
+	target=/home/root/.vellum/share/pallida
+	if [ "$(readlink "$apps/Pallida")" = "$target" ]; then
+		return 0
+	fi
+	if [ -e "$apps/Pallida" ] || [ -L "$apps/Pallida" ] || [ -e "$apps/PaperFox" ]; then
+		echo "Manual app kept. Remove the package, move the manual app outside AppLoad and reinstall." >&2
+		exit 1
+	fi
+	mkdir -p "$apps"
+	ln -sn "$target" "$apps/Pallida"
+}
+
+postupgrade() {
+	postinstall
+}
+
+postdeinstall() {
+	app=/home/root/xovi/exthome/appload/Pallida
+	if [ "$(readlink "$app")" = /home/root/.vellum/share/pallida ]; then
+		rm "$app" || exit 1
+		if [ "$VELLUM_PURGE" = "1" ]; then
+			rm -rf /home/root/.local/share/Pallida
+		fi
+	fi
+}
+
+sha512sums='a04c1cf8b8b025b3a4d93f1aa137584e6466efabed184f02e86c782db9ab974b17e7c342fe00951839d289c0bf5219618f8ea02cf97bd3ef3aefa83dd55f14a5
+pallida-a04c1cf8b8b025b3-source.tar.gz
+351b322959bf901821aefd8aa872a9e47f6cf2145e9f1f5a587594de4ffdf2ef969503892310ef452543e9e1fe77469162be49f07c3fbd0ef5d350afc427ebc9
+pallida-351b322959bf9018-mozilla.asc.input
+0df8f34bad1867b537270f3e35369c67b4936980d6d90a118b696230c8deeed50b6171c31b3890f904fd7134e9736e4f919b90308133a5e5d13c5b540cac8823
+pallida-0df8f34bad1867b5-SHA512SUMS.input
+de9aa0575af19c1ed1dabcfc9112c75683a52fc04cefa3c4bab754d563b9de1cba761c0dd6c0c8335ed28b7c9bcaa13122a251eb8a664fd80d847eef3992d2d5
+pallida-de9aa0575af19c1e-SHA512SUMS.asc.input
+b58124dd713b2f132903db2119a29b8431491d512738c2d839edac03b64b0777410483964ea0433e2344708ecd2fb1dcbe2c7acb74844cca5eb3c560be9b8c65
+pallida-b58124dd713b2f13-engine.tar.xz.input
+ce01ce289e8b7397d29c9281d7bfc1c551bf5958e3f112c1ddb2dc91fd7b209f99ce39a2b1c8145027d69556faee3edce97f5ad12b7beabfe18591ebe11441a8
+pallida-ce01ce289e8b7397-archive-key-13.asc.input
+8a7646da1b08d9d5bd93d0e612847ec1e39843e7ead9438a64ebd237e3afe80ec817b2a4511cd4d5ed4116c3b49868365828278780cb8da41242ca44711b2eec
+pallida-8a7646da1b08d9d5-trixie.asc.input
+c1ca8a55a7f748a316942da645ffae80a6200d3e2c3e6051e0034ebeb582ae79c93b0c0779a16dc67b657d172ecb91be5bd3a0f637125cdd7eae67aaa3e9e6f7
+pallida-c1ca8a55a7f748a3-trixie.xz.input
+154d0bf36a0fe1d97860fd32663e1fec7b86ec82fe422a3ee0898b7b709898d30558ceb19448d79db779ca8dc8e6b633fc1d7a9f64a5fdbd1c4ccf4b75325e4f
+pallida-154d0bf36a0fe1d9-trixie-source.xz.input
+83c60c99751141ebaa34792a454fcb2bad6e01a6e70b3af8f3da06ae665997b76a1fc1c4440fc4925fae66c3db6837e15f9c27bfb399661c8c71b8f509abbc9c
+pallida-83c60c99751141eb-archive-key-13-security.asc.input
+d8338eb9c425fce6727503b1d6d679fe572c903e5ce7de1f213c20300254636edcc477a79f02f6991e3a94ae2321ac049dafbfe6a1b97082d40d2f67ca5dc0ba
+pallida-d8338eb9c425fce6-trixie-security.asc.input
+19b17cb275ab3d63cd4ce0c47c37dc619ee74fc5662c7eff76eace166244c1d159973afc579eb920f53c6b767c0c2297e736274889b84a3e557b1dacadaa5bce
+pallida-19b17cb275ab3d63-trixie-security.xz.input
+bb325b21bbf63fc600492f0220bd52f4c3d26a8bbd73e50f772d679305e55c08a786c63c3a2e44de55765ce77868f75459bb3857f30ea8e60f59b46b8e95e9b2
+pallida-bb325b21bbf63fc6-trixie-security-source.xz.input
+fdfda0239dd54906d2ee2f97ed6baf74174d222a0bda7fdbf28f2a2ad6845310dc71e1875eaa2899da69383bdad8d937a8c4f89393f26f6dfbfc1a1a799f2c08
+pallida-fdfda0239dd54906-base-files.deb.input
+2f4e0a3a64b4c8599906e741e7187ab2006bc165e58b8147a6d0aeae718cd78812d1f02cf29c96a0162c191b3dbe72220f2ebe9dd8a15196a2a2d336b3f7a4df
+pallida-2f4e0a3a64b4c859-fonts-dejavu-core.deb.input
+39bb505b163ec38b840530b6de11d7021ce553451e749fa6caaed2010b3c7d4c9f438fe5e89544bcbcb383d4dd3b817c60ed073d024950834d134751eec57471
+pallida-39bb505b163ec38b-gcc-14-base.deb.input
+bd69c2a45eb348e0e3e4a99f41856690720193c607f93d2290e7c69631cb1216255a8df792b3152973c22c487dae86a16a32d727d066670a3ce7e43278980745
+pallida-bd69c2a45eb348e0-libasound2t64.deb.input
+013d886f0e8b75bc3009bacdb33697d70d26c02711db9015c5b2f59f2b7b967dee1423b4123d4d85c049cc468e81434acb7f3a54771f37ba4d3fecd100827bec
+pallida-013d886f0e8b75bc-libatk-bridge2.0-0t64.deb.input
+5df8f229da39741118c2f26d93cb33f5c72af277e939481cfdf141f8730fbf0ffbc7b42e0ab7b269bbfced52d87d7874337ee04778f954fc3f821eabde639ba7
+pallida-5df8f229da397411-libatk1.0-0t64.deb.input
+46a017608375c77055c176912082cbd1836a4015eee883fa148f5ae64bc725c92b4438d9a70782a50eb36bf6a1ff49e55d7c952eb55b8d8b9045539929ed63d4
+pallida-46a017608375c770-libatomic1.deb.input
+ed85d8dc7771b85184ca57d3e75114573da900e9f0f5c9daf0a5ac6ec20a7f99538e440fe1dae91ec6ee02c95e3160e18cf5a219e9a45c3dd5ad267421665252
+pallida-ed85d8dc7771b851-libatspi2.0-0t64.deb.input
+2e036584cf9c9001a973c34204a9ff510e42a2d76d24cb2cd90601429167fd2d811fda628b0134589eb83bc448d7e59853b5082cdd464c467ea50c28269b40c3
+pallida-2e036584cf9c9001-libblkid1.deb.input
+0988203b5f4911699ce5d91714cd1561ecaf1af47dd3ff5ba38f479c3d19b836da820621b1f5b6f343b5640149cc6c3e80b9a55fc76d67a977570050694c2c1c
+pallida-0988203b5f491169-libbrotli1.deb.input
+88909bde379d2e814382107690af38e3a20282c7ada3f429d5f0d524a6f72a072fb6dcdec718a4d50679214841f10ee76426e14f052590c923f360fbf06b8591
+pallida-88909bde379d2e81-libbz2-1.0.deb.input
+71737078b2619d138e1bd91badda182c6ea69870e00786efe983b066a49ebc239874072aa1abb70e8abe03a48bb9178ddf4e1ee2cb975b5b45639f51c989d7ed
+pallida-71737078b2619d13-libc6.deb.input
+aa53747992b576d97db8ab65f3bffe58e4916188b157686dd673b7c99aac45bdbef467d17d85bcbf6326cd6ea1826f739bea7581c5c6f09772c1f05515005428
+pallida-aa53747992b576d9-libcairo-gobject2.deb.input
+d376d0b93f04e12d710777ccff924fd1cd7ee9f5109a263f405c2ddcb45c937fddb2315ca43a785be945ed5bf8670b6571be92c9de5f16e02bc875358fadd991
+pallida-d376d0b93f04e12d-libcairo2.deb.input
+51712999447a38b20d1c23e682287ee597f92e4c939414294da22d85a6843fa9cdc60e514bd9c2380a22dee7974b4b8dc823b4d4e092e96e6a6b39593330332d
+pallida-51712999447a38b2-libcap2.deb.input
+09ed5d137412be17baeed39c8436f8c7b7eb07ce8753f16a8b2e5834023cf3e768aa0a7ecf39ec0d6b77cd6a56e026ef47d1b02919b08f94b5eccb7995d94fbf
+pallida-09ed5d137412be17-libcloudproviders0.deb.input
+97321e88912da9260443e30d9fe9dac92bf39de06787f73a22b184aee090e9a394c9b2b3912637b450eee0200ef28797d3959b06c1dc8e37a91f1972b1711ca3
+pallida-97321e88912da926-libdatrie1.deb.input
+ed232ae1277408c6c1a92df5963bdf45b8ae8464a6d6011575fa654ead74efe436991892392bf7e0ae05e9be4c11f00a626eee3da8bf478ee25b1f742eecbe1e
+pallida-ed232ae1277408c6-libdbus-1-3.deb.input
+0508b45a0a0d1bab68446d60769af59b1d73f03a388c9b94350242135a114ff04b8315901ae5d062c87a39069f6e051ec00f41bae88f84431208a6ea05b093a7
+pallida-0508b45a0a0d1bab-libepoxy0.deb.input
+65ce52081ee798edffc24d92d25363c33794aa48f9ccc428e7137c172ff12bb961862b51942770081f9a363271762a57c8cc52a53d31ac3a4319ceefdde8d50b
+pallida-65ce52081ee798ed-libexpat1.deb.input
+d5d78c07d099d61e25b3ab94262b39248d8e9ed2a94ae06cf0fcba8ccf2ab2b760d64ff0f69911315f95f2a1cd1970213785b7ee5ecbbcd52bffefc4bbfbb1cb
+pallida-d5d78c07d099d61e-libffi8.deb.input
+1e831220a58a41faf60a7f15dcc9cb9b341793af2c20302318f9cf41d2473d7841205457468fc6514b187434c1dfc932e234c7aee3ff44995c9a161ad1cc46a0
+pallida-1e831220a58a41fa-libfontconfig1.deb.input
+96f637fb82ea78281570e5ec56e9c283d57b9b6ce5224af858f4d940b80493ee1a89f2c02555e2158bae785ef69b04775d71316063901ada36c48558e56e619b
+pallida-96f637fb82ea7828-libfreetype6.deb.input
+fb5dd6b0e9015341651452ba620bfb8e66c8a4eedcc6f6344b47b5d66a978cddf11f9f058c5606e1ff57693f6aa42055bef327e13dd72175c0ecf10da6ae5a0e
+pallida-fb5dd6b0e9015341-libfribidi0.deb.input
+134d5404a297ccf303642328538fb4e46ec6d71d8e0cdf5ed16bce8c7b98d9a08237973170157f0cbfe37786b91ce9e03a83f0d4eea412829b1524ebcb641633
+pallida-134d5404a297ccf3-libgcc-s1.deb.input
+62c3a1e51e290a80fe130a7bf111302cee205c52b0ad25d5e8c0f3d54c78c2781a6f7c388a26e49922b6618b580dfefbd1d5a88b216d9223762fbc204e0af247
+pallida-62c3a1e51e290a80-libgdk-pixbuf-2.0-0.deb.input
+57593fa152a7868c80965255c28ecd1888011637e8f1983de687e22f26a57ead5ab7ad2cd125b77959e4875586f6fd5dc123daa1c84bae8818663f18b31ef7a3
+pallida-57593fa152a7868c-libglib2.0-0t64.deb.input
+78a7637ed2b0c19aa8e506d3deec763dd8d7d3c31bce6a3da4bd09a8288ab3d4150a387d37639b76cdb0310a4778782df1158eff2a667f9a1eaecb066f827c3a
+pallida-78a7637ed2b0c19a-libgraphite2-3.deb.input
+57942d1bed42a1e2418de0455509df7212c0c797ce0ad4fc0afb338ba4d42b124e35773e2aa72de8b212b07b8f20c16f3dfc7e45c1a81c9ccc685ecf21976649
+pallida-57942d1bed42a1e2-libgtk-3-0t64.deb.input
+4c8e4ec66f355749c3d7dde7a8a9134e9a2b03afae8f5003dc7e9346364375df90a6c6e9fc344c6b365237b6b825ee8dce49a675efd394f6abb9efaa8c3f440e
+pallida-4c8e4ec66f355749-libgtk-3-common.deb.input
+9aec8c552790728d085cfe33dd46d544fa95a0f46f4f336e8a78fc31f84ef6cb75e6cb7fc327f217e152e2999d70fc63531fe1f9701642553e2325aebf1d4274
+pallida-9aec8c552790728d-libharfbuzz0b.deb.input
+380d763f1f9921e569df20936432633b66b144e49b5623f618e2560aba2c020d23e23253acf6d7512aa6aea539aeeae64f146620d9bd97b8947b9c9dd444c4c5
+pallida-380d763f1f9921e5-libjpeg62-turbo.deb.input
+4f12e55e922f45c6a0e75b125eebe0fda4f0955055ee3f664b5d14321761f5271da7a7002a05947b27304d9257e4f07837abcc230d691a6330b28ce28a0b73f0
+pallida-4f12e55e922f45c6-libmount1.deb.input
+fd6736ba7514f04b8981665eeaf85bf3d24452e9725e423ff04c9775c5358d5ab6860f3cb142e073a796f9a40ce44635af6420c425eb902a28031868b1a796de
+pallida-fd6736ba7514f04b-libpango-1.0-0.deb.input
+86e1dec890ad968e961008dc9babc51dae2ad9bc540ac7072134b5136f8dac3b2afa15cb34e275b9d7e982e67d150a4abf175ed4621a5a97aa0166301594f4fc
+pallida-86e1dec890ad968e-libpangocairo-1.0-0.deb.input
+8b364a0d9a789233e77d35b8202d5b7f592fb99654be42b7b7446d90855dbe04349cb51cc10f78ea2fa96a7792aaae02bf130e7fae72bbe12ac24490a4b90a31
+pallida-8b364a0d9a789233-libpangoft2-1.0-0.deb.input
+28d73c6d3148db7fe84750115229faaa3f42c4ff67cd402650bbd152ad482c67b59edc0654c18f033e806d0951ba973b0888fe0440fe093e0eb45b97cca7afa1
+pallida-28d73c6d3148db7f-libpcre2-8-0.deb.input
+0c4373d3998efe9bba360f2d833c61f2583b5d7727c0246b3fb610d221e72e5f81909adb48beaf2b51ef9e16c96463d25c3452b1337aeec449d99dd594597023
+pallida-0c4373d3998efe9b-libpixman-1-0.deb.input
+36cb927a50dcb1c63c651790200c75150b927c00f53dc05de32a857c3760a94d5728840be6bb2c533a2ebd808af772224d8f7e56da78fae589c23b0c4f53dcf3
+pallida-36cb927a50dcb1c6-libpng16-16t64.deb.input
+6d293368cee662c456663895e8b2f5648749c804f5ae53c3329934f783adfd4acb8006c6ca814e1aef465439fb36aca14a052f82fb808a048dac6323418d005b
+pallida-6d293368cee662c4-libselinux1.deb.input
+8a16eb948227fb65b9dae018e54b1b812d87e2184104111fa292094047edcbddd5cfa390ee2d6b83c95259cff26c6fef38582910d4d737ff5fc8b08e521051af
+pallida-8a16eb948227fb65-libstdc++6.deb.input
+e6b9d3d63fd0f36dc0a0ad67f606fd1c2d0c2e717f4f4fb2471cd41ad6a3d95f44a4c810773b64c204b5b96ae705a4f13605c4eec27a831d915388bd6bf726f2
+pallida-e6b9d3d63fd0f36d-libsystemd0.deb.input
+c8cc95204de73a04c5d31ffa443a879f07e9c4ec053f617e9063e2f80ae20e8fe676585b376b1990dd012397272bed3079b58ef74e5cc7b5d3b981888bac0149
+pallida-c8cc95204de73a04-libthai0.deb.input
+fc5a909bc1d7fdff6e38898694f4d8a754e98a486e659bad010990cd27ff1d5327c9e81d95892ffd1d4a5b6cb552c2cb87dfd6ed5aba39c6aca77b2a028743b7
+pallida-fc5a909bc1d7fdff-libwayland-client0.deb.input
+e69222f9034ce56b3b5abe51eeabddb8f850d4949725faaa82bdab6ea1959993067cdb1f6a05eb118074cbfea7cec164792366a79b1ed2ba5614f4b299cacca2
+pallida-e69222f9034ce56b-libwayland-cursor0.deb.input
+c76e3d8b41bb2f4b388f9b03ea93e3686ee46206805022050e4cd71f71c4c8a82dd7efcdc5103226ac95ecbfb1c1d9e97159e41e573c33e154e4d201ed225659
+pallida-c76e3d8b41bb2f4b-libwayland-egl1.deb.input
+a9599bdae3a22cc7cad743d483f63dfa17a3a592e8eb5af8184c6d4eab2bc10d8c783b4c2fbd3cf3b2ec3b2ee5f1a0e2a2ffb896218b656c95f497f4a7b62096
+pallida-a9599bdae3a22cc7-libx11-6.deb.input
+919e132a18ea3149605465e15ea5539b1e7bbe7114c8cd7f7ffe247986fbe1966cdd42d7cf7ae984ea33b281f3eb0af01af4279722bf572922f00022ec149f5c
+pallida-919e132a18ea3149-libx11-xcb1.deb.input
+e3732593bf6c3cb1a31a3d1ea785431fe215fae4d8273dafc9dfd009c459d9b908efd8e531a40576eb6de12794e5055d0c437a27395be241c9a3ee0e5ed8ba64
+pallida-e3732593bf6c3cb1-libxau6.deb.input
+410a434f33877e98cb5811645256ebfd6428b1980051f246d4a67a2ef3d37138cec93ca4931b09ec7896eb7a5038bc70a59e9a5e7752cc78772bc6ccf08e8030
+pallida-410a434f33877e98-libxcb-render0.deb.input
+95675d162fbf5b426da01b1770629a9d5ce7c61f88f1d99adceed41f9c850c952ee163e4a7880b1c0bf53e070a811a25dc0e60d5164e3994e03fe137a0bcd918
+pallida-95675d162fbf5b42-libxcb-shm0.deb.input
+7a40df25c0f6bcca2ee1a68c5747648c808e4ab7539f75f19e4f9f350a19a39dc6bb3d35ec7bb9a84e1d5070539a17fc4c931afb0d0bcdc65521c0c9a8d4cf7c
+pallida-7a40df25c0f6bcca-libxcb1.deb.input
+4a29c6fe37e03880e9a2f1f6a0baeaf7ef4d09ca6f059a5befb47421c4ab6f28b6c40969c30ea6a72d07b6d11378df460b204ea976c72c299e3cdd116ad780e4
+pallida-4a29c6fe37e03880-libxcomposite1.deb.input
+560eefba34f1eb929f22484569dcdea75fbe5e845422d707f8ec39ce07b68ab9404c44ce5794c77a5bf90ac02d669aa0156e56861a2b1c063c4f6ce8c8202e6f
+pallida-560eefba34f1eb92-libxcursor1.deb.input
+a359ce32593f2d2cdc061cae53b9353431c431b661cd30c105bc2462d306e1a646a0fd74fc91dfbbfd171deb685b6acde071d841b61966e56a8b5e2e4b8b8478
+pallida-a359ce32593f2d2c-libxdamage1.deb.input
+02795034122fd9f98f544531418605a0089d522fb8092e78f5d5137e0a17c7264a6969f8638692b3595750c925eb5c04c48c0c11ea2973cae1946de91b10e453
+pallida-02795034122fd9f9-libxdmcp6.deb.input
+b89e9d7760a74d6b73db3191d23993f6f91bdd2eb15ead609ea490def0abd4528bfa953423fe35b67ea770c9e5f0ce29ab1048a73e249de9a584882ba9160559
+pallida-b89e9d7760a74d6b-libxext6.deb.input
+6e064a57ea74aec932d48d49266672a9c997a6697925f7d1ca9a44017c9ce9594958c6cff4c0a4662d7b83d9200f59c19cbd55acf87c122a9f6d85da3412f98c
+pallida-6e064a57ea74aec9-libxfixes3.deb.input
+ac52417724dc359a67a556cfd8ea70a0ddadc653e9ce0eda1be3ee4761c7ef7677f7ca88cfbaefb12cde8d4632ccf9600f7cc11684a971d0b0fb830e20420a89
+pallida-ac52417724dc359a-libxi6.deb.input
+e660d82d87c55ce07a75b064f63ed35402a22248a28d828502775fc404b93db6e798fd8253153513a5d8f8085bfffa99762854460cbb9a684e71978325d42796
+pallida-e660d82d87c55ce0-libxinerama1.deb.input
+54e50fd98f0ff1eb03593fe640118cd391b34fafc11ca273f638b537847a6c7fcb9e91984682e1d0d777bf48a45afe149de312c1355de581842c00c2d7ea8330
+pallida-54e50fd98f0ff1eb-libxkbcommon0.deb.input
+fdc3774746033c38a35e8f01b237f7241d49d184a197f187b5e372a24a1605aefe6104dd5483d67373c6df6782b592b3fe5292ad8ca271960ea1f938f928d14d
+pallida-fdc3774746033c38-libxrandr2.deb.input
+fd65ba4ef854ff65f7379853a76de847170eba4557e325e7c04b24f7378b8083184b531062a47fdb6ca0f3a137e1fb53b8d8074176e6a7f6f490080589768f17
+pallida-fd65ba4ef854ff65-libxrender1.deb.input
+9113320bc5c59ea8d7caa025512490c9dc16a1d296eb8d06aa983a2332bd7b8b5cc80035e6922401b4cede9a722e632c42dafcdc87a9d6c53a80ff069dbef3a1
+pallida-9113320bc5c59ea8-libxtst6.deb.input
+b0e34b7056f3d19f72a232a8e8d2b2a257fc00a6f72910de437a4adaeadac08f08484bb8fde7aba811c12b71522ad1b010e11fdcbf0438a7cb3312ce829d71d6
+pallida-b0e34b7056f3d19f-zlib1g.deb.input
+81ef224435efb5cbd429dd4339e8410234855f4a268302a61d34e76c388e89ea22c97ae90d71a6ef910ca00d3178e40d3587eaf484112966050fbd1f1f4843ab
+pallida-81ef224435efb5cb-v1.5.3.mod.input
+e63ca93aa0d9810ca100ef480d827753e2aadf01e893b972ee15b2712dcf0e2e231387edf2e347ac489840767ca32251e523f4401eeffba26b8465ff73a2c2f1
+pallida-e63ca93aa0d9810c-v1.5.3.info.input
+4eeff7d05a689155c2331d1caf9ec68d65214f0d0451b1a06c42aa8ad14ccce288a8930def05beef12e1dbe1b702e96c681a6b576d11c75ed0e4224ce456e14d
+pallida-4eeff7d05a689155-v1.5.3.zip.input'
