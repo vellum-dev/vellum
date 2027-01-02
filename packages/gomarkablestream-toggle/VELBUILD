@@ -1,0 +1,33 @@
+maintainer="Florian Poujade <arty-hlr@users.noreply.github.com>"
+pkgname=gomarkablestream-toggle
+pkgver=1.0.0
+pkgrel=0
+upstream_author="arty-hlr"
+category="utilities"
+pkgdesc="Quick Settings toggle for goMarkableStream"
+url="https://github.com/$upstream_author/xovi-gomarkable-stream-toggle"
+arch="noarch"
+license="GPL-3.0-only"
+depends="qt-resource-rebuilder qt-command-executor gomarkablestream>=1.5.0 remarkable-os>=3.29 remarkable-os<3.30"
+_commit="d8a89a313ad23059a65c1e50ecf44adbd682f204"
+readmeurl="https://raw.githubusercontent.com/$upstream_author/xovi-gomarkable-stream-toggle/$_commit/README.md"
+source="
+https://raw.githubusercontent.com/$upstream_author/xovi-gomarkable-stream-toggle/$_commit/gomarkableStreamToggle.qmd
+https://raw.githubusercontent.com/$upstream_author/xovi-gomarkable-stream-toggle/$_commit/gms-toggle.sh
+https://raw.githubusercontent.com/$upstream_author/xovi-gomarkable-stream-toggle/$_commit/LICENSE
+"
+options="strip tracedeps"
+
+package() {
+	install -Dm644 "$srcdir"/gomarkableStreamToggle.qmd \
+		"$pkgdir"/home/root/xovi/exthome/qt-resource-rebuilder/gomarkableStreamToggle.qmd
+
+	install -Dm755 "$srcdir"/gms-toggle.sh \
+		"$pkgdir"/home/root/gms-toggle.sh
+}
+sha512sums='4317663d7829c7945363422b2bed8b6375842867671406ea802702ee796bf94cc74b7fa82c98c321837883a2749135277070742bfd29a26f8e433e7b57faba7c
+gomarkableStreamToggle.qmd
+a614e80475a495cd44379f40877ca13731aff050d783922d56a930a4a4a67df034e743c48adc867b422cc96ba773b5f31d058b5b7ed88a4f0464621f683a4fce
+gms-toggle.sh
+d361e5e8201481c6346ee6a886592c51265112be550d5224f1a7a6e116255c2f1ab8788df579d9b8372ed7bfd19bac4b6e70e00b472642966ab5b319b99a2686
+LICENSE'
